@@ -12,6 +12,10 @@ test('manifest remains local-only before the Vinted integration boundary', async
   assert.equal('host_permissions' in manifest, false);
   assert.equal('content_scripts' in manifest, false);
   assert.equal(manifest.sidebar_action.default_panel, 'workbench/index.html');
+  assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions, {
+    required: ['none'],
+    optional: [],
+  });
 });
 
 test('workbench exposes local draft, photo, listing and review controls', async () => {

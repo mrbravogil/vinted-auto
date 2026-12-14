@@ -4,7 +4,8 @@
   "private": true,
   "type": "module",
   "scripts": {
-    "test": "node --test"
+    "test": "node --test",
+    "verify:photo": "node scripts/verify-photo.mjs"
   },
   "devDependencies": {
     "playwright": "^1.66.0"

@@ -1,0 +1,16 @@
+{
+  "version": 1,
+  "chosen": "03-review-workbench.html",
+  "handoffs": {
+    "03-review-workbench.html": {
+      "status": "implemented",
+      "queued": false,
+      "sentAt": "2026-12-14T11:09:16.798Z",
+      "startedAt": "2026-12-14T11:09:54.548Z",
+      "implementedAt": "2026-12-14T11:37:04.265Z",
+      "feature": "odd/tasks/vinted-extension-design.md",
+      "note": "MVP local implementado con borradores persistentes, edición fotográfica, generación de ficha, revisión segura y borradores de respuesta. La integración real con Vinted permanece desactivada.",
+      "previewUrl": "http://127.0.0.1:8767/workbench/index.html"
+    }
+  }
+}

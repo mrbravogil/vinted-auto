@@ -1,39 +1,79 @@
 # vinted-auto
 
-Asistente local para preparar fotografías, fichas de producto y borradores antes de completar Vinted desde una extensión de Firefox. Publicar productos y enviar mensajes permanecen siempre bajo confirmación humana.
+Extensión local de Firefox para preparar fotografías, fichas de producto y borradores de respuesta antes de trabajar manualmente en Vinted. Publicar artículos y enviar mensajes permanecen siempre bajo confirmación humana.
 
-## Estado del proyecto
+## Estado actual
 
-El proyecto se encuentra en fase de planificación y diseño.
+El MVP local ya permite:
 
-- Plan del producto: [`plan.md`](plan.md)
-- Fases de desarrollo: [`docs/development-phases.md`](docs/development-phases.md)
-- Diseños iniciales: [`design/vinted-extension/`](design/vinted-extension/)
+- Crear y conservar borradores en IndexedDB.
+- Añadir fotografías sin modificar el original.
+- Rotar y ajustar exposición y contraste.
+- Crear y aprobar variantes procesadas.
+- Detectar resolución baja, oscuridad, nitidez aproximada y duplicados por huella.
+- Generar título y descripción mediante reglas locales.
+- Validar los campos observados de “Subir artículo”.
+- Revisar 11 campos seguros, dejando fotos y categoría como pasos manuales.
+- Crear y guardar borradores de respuesta sin enviarlos.
 
-## Principios de seguridad
+La integración con una página real de Vinted todavía está desactivada. El manifiesto no solicita permisos de host ni instala scripts de contenido.
 
-- No se automatiza el login de Vinted.
-- La extensión utilizará la sesión normal que el usuario ya abrió en Firefox.
-- No se leen ni exportan cookies, contraseñas o tokens.
-- Las fotografías de trabajo y el estado autenticado quedan fuera de Git.
-- La extensión no pulsa `Publicar`, `Enviar` ni `Aceptar oferta`.
-- Un campo ambiguo se deja pendiente para revisión manual.
+## Estructura
 
-## Diseños de la extensión
+- `extension/manifest.json`: manifiesto Firefox local-only.
+- `extension/workbench/`: mesa de revisión de productos.
+- `extension/messages/`: borradores de respuestas.
+- `extension/features/`: lógica de fotos, fichas, mensajes y revisión.
+- `extension/fixtures/product-form.html`: representación local del formulario observado.
+- `docs/development-phases.md`: fases y criterios de aceptación.
+- `plan.md`: alcance general del producto.
 
-Hay tres direcciones para comparar:
-
-1. `01-guided-side-panel.html`: flujo guiado y explicativo.
-2. `02-compact-command-popup.html`: popup rápido para vendedores frecuentes.
-3. `03-review-workbench.html`: espacio amplio de revisión y mapeo de campos.
-
-El canvas de diseño permite revisar las alternativas antes de elegir cuál implementar.
-
-## Verificación local
+## Preparar el entorno
 
 ```bash
 npm install
 npm test
 ```
 
-Playwright se mantiene únicamente como herramienta de desarrollo para comprobaciones visuales locales. No debe utilizarse para iniciar sesión, evadir controles antibot ni operar una cuenta de Vinted.
+## Cargar temporalmente en Firefox
+
+Sin abrir Vinted:
+
+1. Abrí `about:debugging`.
+2. Entrá en **Este Firefox**.
+3. Elegí **Cargar complemento temporal**.
+4. Seleccioná `extension/manifest.json`.
+5. Abrí el icono de Vinted Auto y elegí la mesa de revisión o los borradores de respuesta.
+
+Los datos quedan en el almacenamiento local del navegador utilizado para cargar la extensión temporal.
+
+## Verificar una fotografía local
+
+Las fotografías de trabajo están ignoradas por Git. Para ejecutar el recorrido completo con un archivo local:
+
+```bash
+npm run verify:photo -- photos/camisetarayas.jpeg
+```
+
+La verificación carga la imagen en una instancia local de la mesa de revisión, genera una variante, prepara la ficha y confirma el resumen de campos. No abre Vinted ni modifica el archivo original.
+
+## Validar el paquete Firefox
+
+```bash
+npx --yes web-ext lint --source-dir extension --warnings-as-errors
+```
+
+## Principios de seguridad
+
+- No se automatiza el login.
+- No se leen ni exportan cookies, contraseñas o tokens.
+- No hay permisos para `vinted.es` en esta fase.
+- No se pulsan `Publicar`, `Enviar` ni `Aceptar oferta`.
+- Las fotos originales permanecen intactas.
+- Las sugerencias nunca inventan datos faltantes.
+- Los campos ambiguos quedan pendientes o manuales.
+- El manifiesto declara que no recopila datos.
+
+## Próxima frontera
+
+Para continuar hay que inspeccionar el DOM real de “Subir artículo” dentro de la sesión normal de Firefox, decidir selectores estables y probar la carga asistida. Ese paso requiere interacción explícita con Vinted y no está incluido en el MVP local.

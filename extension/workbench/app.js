@@ -249,11 +249,18 @@ function renderReview() {
   }
 
   const readiness = reviewReadiness(currentDraft, { garmentType: currentDraft.garmentType });
-  elements['review-summary'].innerHTML = `
-    <strong>${model.summary.safeCount} campos seguros · ${model.summary.manualCount} manuales · ${model.summary.pendingCount} pendientes</strong><br>
-    ${readiness.ready ? 'La ficha local está lista para una revisión final.' : `${readiness.errors.length} validaciones siguen abiertas.`}<br>
-    Paquete: ${model.shipping.packageSize ? PACKAGE_SIZES.find(({ value }) => value === model.shipping.packageSize)?.label : 'sin confirmar'} · ${model.shipping.buyerPays ? 'el comprador paga el envío' : 'condición de envío inválida'}.
-  `;
+  const packageLabel = model.shipping.packageSize
+    ? PACKAGE_SIZES.find(({ value }) => value === model.shipping.packageSize)?.label
+    : 'sin confirmar';
+  const summaryTitle = document.createElement('strong');
+  summaryTitle.textContent = `${model.summary.safeCount} campos seguros · ${model.summary.manualCount} manuales · ${model.summary.pendingCount} pendientes`;
+  const readinessLine = document.createElement('span');
+  readinessLine.textContent = readiness.ready
+    ? 'La ficha local está lista para una revisión final.'
+    : `${readiness.errors.length} validaciones siguen abiertas.`;
+  const shippingLine = document.createElement('span');
+  shippingLine.textContent = `Paquete: ${packageLabel} · ${model.shipping.buyerPays ? 'el comprador paga el envío' : 'condición de envío inválida'}.`;
+  elements['review-summary'].replaceChildren(summaryTitle, document.createElement('br'), readinessLine, document.createElement('br'), shippingLine);
 }
 
 function bindEvents() {
