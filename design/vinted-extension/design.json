@@ -1,0 +1,28 @@
+{
+  "title": "Vinted assistant extension",
+  "brief": "Design directions for a Firefox extension that loads local product drafts into Vinted while keeping publishing and message sending manual.",
+  "feature": "odd/tasks/vinted-extension-design.md",
+  "artboards": [
+    {
+      "file": "01-guided-side-panel.html",
+      "title": "Guided side panel",
+      "tradeoff": "Clear, confidence-building workflow with explicit review states; uses more horizontal space.",
+      "width": 430,
+      "height": 820
+    },
+    {
+      "file": "02-compact-command-popup.html",
+      "title": "Compact command popup",
+      "tradeoff": "Fast access for repeat sellers; less room to explain ambiguous fields and photo issues.",
+      "width": 390,
+      "height": 680
+    },
+    {
+      "file": "03-review-workbench.html",
+      "title": "Review workbench",
+      "tradeoff": "Best visibility for photos, field mapping and partial completion; feels closer to a companion workspace than a small extension popup.",
+      "width": 1180,
+      "height": 780
+    }
+  ]
+}

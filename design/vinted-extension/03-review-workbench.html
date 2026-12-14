@@ -1,0 +1,147 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinted Auto — Mesa de revisión</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17213d;
+      --muted: #64708a;
+      --canvas: #eef1f7;
+      --surface: #ffffff;
+      --line: #d7ddea;
+      --blue: #3156d3;
+      --blue-dark: #233d9b;
+      --blue-soft: #e8edff;
+      --green: #187653;
+      --green-soft: #e3f5ed;
+      --amber: #8a5700;
+      --amber-soft: #fff3d4;
+      --shadow: 0 16px 40px rgba(34, 49, 88, .11);
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-width: 760px; min-height: 780px;
+      color: var(--ink); background: var(--canvas);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px; line-height: 1.45;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid #e29b19; outline-offset: 3px; }
+    .app { min-height: 780px; display: grid; grid-template-rows: 64px 1fr; }
+    header { display: flex; align-items: center; gap: 20px; padding: 0 24px; color: white; background: #18213c; }
+    .brand { display: flex; align-items: center; gap: 10px; font-size: 16px; font-weight: 850; }
+    .logo { display: grid; place-items: center; width: 31px; height: 31px; border-radius: 9px; color: #17213d; background: #b8c7ff; font-weight: 950; }
+    .crumb { color: #bac3dc; font-size: 13px; }
+    .header-state { display: flex; align-items: center; gap: 7px; margin-left: auto; color: #bcebd7; font-size: 12px; font-weight: 700; }
+    .header-state::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: #5ddeaa; }
+    .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; padding: 18px; }
+    .workspace, .assistant { min-width: 0; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); }
+    .workspace { overflow: hidden; }
+    .workspace-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding: 18px 20px; border-bottom: 1px solid var(--line); }
+    .kicker { margin: 0 0 4px; color: var(--blue-dark); font-size: 11px; font-weight: 850; letter-spacing: .08em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: 23px; letter-spacing: -.025em; }
+    .subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .edit { min-height: 38px; padding: 0 14px; border: 1px solid #9da9c5; border-radius: 9px; color: var(--ink); background: white; font-weight: 750; cursor: pointer; }
+    .content { display: grid; grid-template-columns: minmax(250px, .9fr) minmax(300px, 1.1fr); gap: 20px; padding: 20px; }
+    .hero-photo { position: relative; min-height: 360px; overflow: hidden; border-radius: 13px; background: linear-gradient(145deg, #d6e0e1, #efe6d8); }
+    .hero-photo::before { content: ""; position: absolute; width: 185px; height: 275px; left: 50%; top: 37px; transform: translateX(-50%); border-radius: 38px 38px 16px 16px; background: #537b80; box-shadow: inset 0 0 0 17px #638c90, 0 22px 30px rgba(37, 61, 65, .18); }
+    .hero-photo::after { content: "Vista procesada · aprobada"; position: absolute; left: 12px; bottom: 12px; padding: 6px 9px; border-radius: 7px; color: white; background: rgba(18, 35, 40, .78); font-size: 11px; }
+    .thumbs { display: grid; grid-template-columns: repeat(4, 1fr); gap: 7px; margin-top: 8px; }
+    .thumb { aspect-ratio: 1; border: 2px solid transparent; border-radius: 8px; background: linear-gradient(145deg, #bfcdcd, #eadfce); }
+    .thumb.selected { border-color: var(--blue); }
+    .photo-note { margin: 9px 0 0; color: var(--muted); font-size: 11px; }
+    .section-title { margin: 0 0 10px; font-size: 13px; }
+    dl { display: grid; grid-template-columns: 108px 1fr; gap: 0; margin: 0; border-top: 1px solid var(--line); }
+    dt, dd { margin: 0; padding: 10px 0; border-bottom: 1px solid var(--line); }
+    dt { color: var(--muted); font-size: 12px; }
+    dd { font-weight: 680; }
+    .confirmed { display: inline-flex; align-items: center; gap: 5px; color: var(--green); font-size: 11px; font-weight: 800; }
+    .confirmed::before { content: "✓"; display: grid; place-items: center; width: 16px; height: 16px; border-radius: 50%; color: white; background: var(--green); font-size: 10px; }
+    .description { margin-top: 18px; padding: 13px; border: 1px solid var(--line); border-radius: 10px; color: #33405c; background: #fafbfe; font-size: 12px; }
+    .description strong { display: block; margin-bottom: 5px; color: var(--ink); }
+    .assistant { display: flex; flex-direction: column; overflow: hidden; }
+    .assistant-head { padding: 18px; border-bottom: 1px solid var(--line); background: linear-gradient(145deg, #f8faff, #eef2ff); }
+    .assistant h2 { margin: 0; font-size: 18px; }
+    .assistant-head p { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+    .mapping { flex: 1; padding: 8px 18px 12px; }
+    .map-row { display: grid; grid-template-columns: 1fr auto; gap: 12px; align-items: center; padding: 12px 0; border-bottom: 1px solid var(--line); }
+    .map-row strong { display: block; font-size: 13px; }
+    .map-row span { color: var(--muted); font-size: 11px; }
+    .tag { padding: 4px 7px; border-radius: 999px; font-size: 10px !important; font-weight: 850; white-space: nowrap; }
+    .tag.safe { color: var(--green); background: var(--green-soft); }
+    .tag.manual { color: var(--amber); background: var(--amber-soft); }
+    .summary { margin: 8px 18px 0; padding: 12px; border: 1px solid #c5cfee; border-radius: 10px; background: var(--blue-soft); }
+    .summary strong { display: block; font-size: 12px; }
+    .summary p { margin: 4px 0 0; color: #3e4e7a; font-size: 11px; }
+    .assistant-actions { padding: 14px 18px 18px; }
+    .primary { width: 100%; min-height: 48px; border: 1px solid var(--blue-dark); border-radius: 10px; color: white; background: var(--blue); font-weight: 850; cursor: pointer; }
+    .primary:hover { background: var(--blue-dark); }
+    .stop { width: 100%; min-height: 40px; margin-top: 8px; border: 0; color: #8b3541; background: transparent; font-weight: 750; cursor: pointer; }
+    .manual-note { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: 10px; }
+    @media (max-width: 900px) {
+      body { min-width: 360px; }
+      header { padding: 0 16px; gap: 12px; }
+      .crumb { display: none; }
+      .header-state { font-size: 11px; }
+      .layout { grid-template-columns: 1fr; }
+      .content { grid-template-columns: 1fr; }
+      .assistant { min-height: 580px; }
+    }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <div class="app">
+    <header>
+      <div class="brand"><span class="logo" aria-hidden="true">V</span>Vinted Auto</div>
+      <div class="crumb">Borradores / Chaqueta vaquera Levi's / Preparar en Vinted</div>
+      <div class="header-state">Formulario de producto conectado</div>
+    </header>
+
+    <main class="layout">
+      <section class="workspace" aria-labelledby="page-title">
+        <div class="workspace-head">
+          <div><p class="kicker">Borrador listo para revisar</p><h1 id="page-title">Chaqueta vaquera Levi's</h1><p class="subtitle">Última edición hoy, 18:42 · todos los cambios guardados localmente</p></div>
+          <button class="edit" type="button">Editar borrador</button>
+        </div>
+        <div class="content">
+          <section aria-label="Fotografías aprobadas">
+            <div class="hero-photo" role="img" aria-label="Vista ilustrativa procesada de una chaqueta vaquera"></div>
+            <div class="thumbs" aria-label="Ocho fotografías; se muestran cuatro miniaturas"><div class="thumb selected"></div><div class="thumb"></div><div class="thumb"></div><div class="thumb"></div></div>
+            <p class="photo-note">8 fotografías aprobadas · originales conservados · selección manual requerida en Firefox</p>
+          </section>
+          <section aria-labelledby="details-title">
+            <h2 class="section-title" id="details-title">Ficha confirmada</h2>
+            <dl>
+              <dt>Título</dt><dd>Chaqueta vaquera Levi's azul, talle M</dd>
+              <dt>Marca</dt><dd>Levi's <span class="confirmed">Confirmado</span></dd>
+              <dt>Estado</dt><dd>Muy buen estado <span class="confirmed">Confirmado</span></dd>
+              <dt>Talle</dt><dd>M <span class="confirmed">Confirmado</span></dd>
+              <dt>Color</dt><dd>Azul medio</dd>
+              <dt>Precio</dt><dd>32,00 € <span class="confirmed">Confirmado</span></dd>
+              <dt>Defectos</dt><dd>Leve desgaste declarado en puños</dd>
+            </dl>
+            <div class="description"><strong>Descripción preparada</strong>Chaqueta vaquera Levi's de corte recto, talle M. Está en muy buen estado, con un leve desgaste visible en los puños. Medidas: 52 cm de axila a axila y 62 cm de largo.</div>
+          </section>
+        </div>
+      </section>
+
+      <aside class="assistant" aria-labelledby="assistant-title">
+        <div class="assistant-head"><p class="kicker">Asistente de Firefox</p><h2 id="assistant-title">Revisar antes de completar</h2><p>La extensión sólo escribirá en campos reconocidos con seguridad.</p></div>
+        <div class="mapping">
+          <div class="map-row"><div><strong>Título y descripción</strong><span>Coincidencia directa con el formulario</span></div><span class="tag safe">Se completarán</span></div>
+          <div class="map-row"><div><strong>Marca, talle y estado</strong><span>Opciones exactas disponibles</span></div><span class="tag safe">Se completarán</span></div>
+          <div class="map-row"><div><strong>Precio</strong><span>Valor confirmado: 32,00 €</span></div><span class="tag safe">Se completará</span></div>
+          <div class="map-row"><div><strong>Categoría</strong><span>Hay dos coincidencias posibles</span></div><span class="tag manual">Elegir manualmente</span></div>
+          <div class="map-row"><div><strong>Fotografías</strong><span>Firefox requiere selección del usuario</span></div><span class="tag manual">Elegir manualmente</span></div>
+        </div>
+        <div class="summary" role="status"><strong>Resultado previsto: 7 campos completados y 2 pendientes.</strong><p>No se tocará el botón Publicar ni se cambiarán campos ambiguos.</p></div>
+        <div class="assistant-actions"><button class="primary" type="button">Completar 7 campos seguros</button><button class="stop" type="button">Detener integración</button><p class="manual-note">Después revisarás el formulario directamente en Vinted.</p></div>
+      </aside>
+    </main>
+  </div>
+</body>
+</html>
