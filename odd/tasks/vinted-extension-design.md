@@ -11,11 +11,12 @@ Planificar las fases del proyecto y diseñar la experiencia inicial de la extens
 
 ## Tasks
 
-- **T1** — S1-S4 — Documentar fases, entregables, dependencias, criterios de aceptación y límites de seguridad. Route: parent inline. Commit: pending.
-- **T2** — S2-S4 — Diseñar tres direcciones visuales para el flujo principal de la extensión Firefox. Route: parent inline with gentle-design. Commit: pending.
-- **T3** — S1-S4 — Verificar estructura documental, accesibilidad básica y coherencia entre fases, plan y artboards. Route: parent inline. Commit: pending.
+- **T1** — S1-S4 — Documentar fases, entregables, dependencias, criterios de aceptación y límites de seguridad. Route: parent inline. Commit: `c3679c6`.
+- **T2** — S2-S4 — Diseñar tres direcciones visuales para el flujo principal de la extensión Firefox. Route: parent inline with gentle-design. Commits: `9e63bbd`, `65c2f94`.
+- **T3** — S1-S4 — Verificar estructura documental, accesibilidad básica y coherencia entre fases, plan y artboards. Route: parent inline. Commit: `65c2f94`.
 
 ## Log
 
 - **L1** — «una vez hecho el plan.md crea las fases de desarrollo del proyecto, y unas vez definidas las fases empieza a diseñar la extension»
 - **L2** — Diseño creado en `design/vinted-extension/` con `01-guided-side-panel.html`, `02-compact-command-popup.html` y `03-review-workbench.html`; las tres direcciones son alternativas hasta que el usuario elija una.
+- **L3** — Verificación observada: `npm test` con 4 pruebas aprobadas, render de los tres artboards y comprobación responsive del workbench a 390 px sin desbordamiento horizontal.
