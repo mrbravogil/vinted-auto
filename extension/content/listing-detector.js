@@ -100,8 +100,9 @@
       if (!draft || draft.error) throw new Error(draft?.error ?? 'No hay un borrador local disponible.');
       const controls = globalThis.VintedAutoSafeFieldFiller.discoverLabeledControls(document);
       const result = globalThis.VintedAutoSafeFieldFiller.fillSafeFields(controls, draft);
-      notice.textContent = `${result.filled.length} campos completados. Fotos y categoría quedan para revisión manual.`;
-      complete.textContent = 'Campos seguros completados';
+      notice.textContent = `${result.filled.length} campos completados. Elegí la categoría en Vinted y pulsá otra vez para completar los campos que aparezcan después.`;
+      complete.textContent = 'Completar campos disponibles otra vez';
+      complete.disabled = false;
       complete.dataset.result = JSON.stringify(result);
     } catch (error) {
       notice.textContent = `No se completaron campos: ${error.message}`;
