@@ -1,0 +1,22 @@
+{
+  "manifest_version": 3,
+  "name": "Vinted Auto",
+  "version": "0.1.0",
+  "description": "Prepara borradores y revisa fichas antes de completar Vinted manualmente.",
+  "permissions": ["storage"],
+  "action": {
+    "default_title": "Abrir Vinted Auto",
+    "default_popup": "popup/index.html"
+  },
+  "sidebar_action": {
+    "default_title": "Vinted Auto",
+    "default_panel": "workbench/index.html",
+    "open_at_install": false
+  },
+  "browser_specific_settings": {
+    "gecko": {
+      "id": "vinted-auto@local.invalid",
+      "strict_min_version": "121.0"
+    }
+  }
+}

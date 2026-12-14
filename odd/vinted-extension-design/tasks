@@ -61,3 +61,4 @@ El comprador pagará los gastos de envío
 - **L5** — El usuario proporcionó la estructura real del formulario «Subir artículo»: fotos; título; descripción opcional; categoría; marca; talla; dos medidas en cm; estado; color; material recomendado; precio; y tamaños de paquete pequeño, mediano, grande o grande y pesado, con gastos de envío pagados por el comprador.
 - **L6** — Decisión corregida del usuario: «okai, he elegido la tercera». `03-review-workbench.html` reemplaza al panel guiado como dirección elegida; los otros artboards permanecen como alternativas.
 - **L7** — La mesa de revisión incorpora los campos observados de «Subir artículo» y fue verificada con 5 pruebas aprobadas, render de escritorio sin desbordamiento y render estrecho sin desbordamiento horizontal.
+- **L8** — Handoff de implementación: `03-review-workbench.html` es el artboard elegido; `01-guided-side-panel.html` y `02-compact-command-popup.html` permanecen como alternativas.
