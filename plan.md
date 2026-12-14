@@ -75,7 +75,9 @@ Cada producto tendrá, como mínimo:
 - Colores.
 - Materiales.
 - Precio propuesto y precio confirmado.
-- Medidas.
+- Dos medidas en centímetros, con su significado.
+- Tamaño del paquete: pequeño, mediano, grande o grande y pesado.
+- Indicación de que el comprador paga los gastos de envío.
 - Defectos o detalles que deben declararse.
 - Notas privadas.
 - Fecha de creación y última modificación.
@@ -131,7 +133,9 @@ Integrar los borradores con la sesión normal del usuario, evitando automatizar 
 - [ ] Limitar permisos a las páginas necesarias de Vinted.
 - [ ] Detectar la página de creación de producto.
 - [ ] Completar primero campos de texto simples.
-- [ ] Completar selectores como categoría, talle, color y estado.
+- [ ] Completar selectores como categoría, marca, talla, estado, color y material.
+- [ ] Completar las dos medidas en centímetros cuando estén confirmadas.
+- [ ] Seleccionar el tamaño del paquete confirmado.
 - [ ] Asistir la selección y carga de fotografías.
 - [ ] Mostrar un resumen de campos completados y pendientes.
 - [ ] Detenerse antes de `Publicar`.

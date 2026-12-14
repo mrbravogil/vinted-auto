@@ -51,7 +51,7 @@ Permitir preparar una ficha completa sin abrir Vinted.
 
 - Listado de borradores con búsqueda y filtros por estado.
 - Creación, edición, duplicado, archivado y eliminación confirmada.
-- Campos de producto, medidas, defectos y notas privadas.
+- Campos de producto, dos medidas en centímetros, tamaño del paquete, defectos y notas privadas.
 - Adjuntos fotográficos ordenables.
 - Validación de campos obligatorios y contradicciones.
 - Importación y exportación con versión de esquema.
@@ -138,7 +138,9 @@ Completar de manera asistida el formulario que el usuario abre dentro de su sesi
 - Selección de un borrador local.
 - Detección conservadora del formulario de producto.
 - Completar primero título, descripción y precio.
-- Completar atributos solamente cuando el campo sea inequívoco.
+- Completar marca, talla, estado, color, material y las dos medidas solamente cuando el campo sea inequívoco.
+- Seleccionar el tamaño del paquete confirmado: pequeño, mediano, grande o grande y pesado.
+- Mostrar que el comprador paga los gastos de envío sin alterar esa condición.
 - Asistencia para seleccionar y ordenar fotografías.
 - Resumen de campos completados, omitidos y pendientes.
 - Acción visible para detener la integración.

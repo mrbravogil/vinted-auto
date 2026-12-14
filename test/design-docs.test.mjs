@@ -41,6 +41,24 @@ test('artboards are self-contained, accessible Spanish documents with manual pub
   }
 });
 
+test('chosen review workbench covers the observed Vinted product fields', async () => {
+  const html = await text('design/vinted-extension/03-review-workbench.html');
+
+  for (const field of [
+    'Fotos',
+    'Título y descripción',
+    'Categoría',
+    'Marca, talla, estado, color y material',
+    'Medidas recomendadas',
+    'Precio',
+    'Envío · paquete mediano',
+    'el comprador paga el envío',
+    'Completar 11 campos seguros',
+  ]) {
+    assert.match(html, new RegExp(field, 'i'), field);
+  }
+});
+
 test('private product photos and authentication state stay outside Git', async () => {
   const gitignore = await text('.gitignore');
   assert.match(gitignore, /^photos\/$/m);
