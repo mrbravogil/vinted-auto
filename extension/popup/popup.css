@@ -6,5 +6,7 @@ h1 { margin: 0; font-size: 21px; line-height: 1.2; }
 p { color: #5f6b85; }
 button { width: 100%; min-height: 44px; border: 0; border-radius: 9px; color: white; background: #3156d3; font: inherit; font-weight: 800; cursor: pointer; }
 button:hover { background: #233d9b; }
+button.secondary { margin-top: 8px; border: 1px solid #9da9c5; color: #17213d; background: white; }
+button.secondary:hover { background: #e8edff; }
 button:focus-visible { outline: 3px solid #e29b19; outline-offset: 3px; }
 .boundary { margin-bottom: 0; font-size: 11px; }

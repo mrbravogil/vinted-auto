@@ -25,7 +25,8 @@ button:focus-visible, input:focus-visible, select:focus-visible, textarea:focus-
 .draft-picker { display: flex; align-items: center; gap: 8px; min-width: 0; }
 .draft-picker label { color: #bac3dc; font-size: 12px; }
 .draft-picker select { min-width: 230px; max-width: 380px; height: 38px; border: 1px solid #56617d; border-radius: 8px; color: white; background: #26304e; padding: 0 10px; }
-.boundary { display: flex; align-items: center; gap: 7px; margin-left: auto; color: #bcebd7; font-size: 12px; font-weight: 700; }
+.messages-link { margin-left: auto; color: #cdd7ff; font-size: 12px; font-weight: 700; }
+.boundary { display: flex; align-items: center; gap: 7px; color: #bcebd7; font-size: 12px; font-weight: 700; }
 .boundary span { width: 8px; height: 8px; border-radius: 50%; background: #5ddeaa; }
 .layout { display: grid; grid-template-columns: minmax(0, 1fr) 390px; gap: 18px; padding: 18px; align-items: start; }
 .workspace, .review { min-width: 0; border: 1px solid var(--line); border-radius: 15px; background: var(--surface); box-shadow: var(--shadow); overflow: hidden; }
@@ -76,5 +77,5 @@ h2 { font-size: 18px; }
 .primary:hover { background: var(--blue-dark); }
 .review-actions p { margin: 10px 0 0; color: var(--muted); text-align: center; font-size: 10px; }
 @media (max-width: 1050px) { .layout { grid-template-columns: 1fr; } .review { position: static; } }
-@media (max-width: 760px) { .topbar { flex-wrap: wrap; padding: 12px 16px; } .draft-picker { order: 3; width: 100%; } .draft-picker select { flex: 1; min-width: 0; } .boundary { font-size: 10px; } .workspace-content { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } .form-grid .wide { grid-column: auto; } .editor-actions { align-items: stretch; flex-direction: column; } }
+@media (max-width: 760px) { .topbar { flex-wrap: wrap; padding: 12px 16px; } .messages-link { margin-left: auto; } .draft-picker { order: 3; width: 100%; } .draft-picker select { flex: 1; min-width: 0; } .boundary { font-size: 10px; } .workspace-content { grid-template-columns: 1fr; } .form-grid { grid-template-columns: 1fr; } .form-grid .wide { grid-column: auto; } .editor-actions { align-items: stretch; flex-direction: column; } }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; transition: none !important; } }

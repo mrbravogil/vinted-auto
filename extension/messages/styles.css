@@ -1,0 +1,23 @@
+:root { color-scheme: light; --ink:#17213d; --muted:#64708a; --canvas:#eef1f7; --surface:#fff; --line:#d7ddea; --blue:#3156d3; --blue-dark:#233d9b; --blue-soft:#e8edff; }
+* { box-sizing: border-box; }
+body { margin:0; color:var(--ink); background:var(--canvas); font:14px/1.5 system-ui,sans-serif; }
+header { min-height:64px; display:flex; align-items:center; gap:20px; padding:0 24px; color:white; background:#18213c; }
+header a { color:#cdd7ff; } header span { margin-left:auto; color:#bcebd7; font-size:12px; }
+main { max-width:1100px; display:grid; grid-template-columns:1.05fr .95fr; gap:18px; margin:0 auto; padding:22px; }
+section { border:1px solid var(--line); border-radius:15px; background:var(--surface); box-shadow:0 16px 40px rgba(34,49,88,.11); padding:22px; }
+.kicker { margin:0 0 4px; color:var(--blue-dark); font-size:11px; font-weight:850; letter-spacing:.08em; text-transform:uppercase; }
+h1,h2,h3 { margin:0; } h1 { font-size:25px; } h2 { font-size:20px; } h3 { margin-top:22px; font-size:15px; }
+.editor > p:not(.kicker) { color:var(--muted); }
+.grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:12px; margin:18px 0; }
+label { display:grid; gap:5px; color:#4f5c73; font-size:12px; font-weight:700; } .wide { grid-column:1/-1; }
+input,select,textarea { width:100%; border:1px solid #b5bfd2; border-radius:8px; padding:10px; color:var(--ink); background:white; font:inherit; }
+button { min-height:44px; border-radius:9px; font:inherit; font-weight:800; cursor:pointer; }
+#generate { width:100%; border:1px solid var(--blue-dark); color:white; background:var(--blue); }
+.secondary { border:1px solid #9da9c5; color:var(--ink); background:white; padding:0 14px; }
+button:focus-visible,input:focus-visible,select:focus-visible,textarea:focus-visible { outline:3px solid #e29b19; outline-offset:2px; }
+.result textarea { margin-top:14px; resize:vertical; }
+#status { color:var(--muted); font-size:12px; }
+.actions { display:flex; gap:9px; }
+.boundary { margin-top:18px; padding:12px; border:1px solid #c5cfee; border-radius:10px; color:#334478; background:var(--blue-soft); font-size:12px; }
+#saved { margin:8px 0 0; padding:0; list-style:none; } #saved li { padding:9px 0; border-top:1px solid var(--line); color:#4f5c73; font-size:12px; }
+@media (max-width:760px) { main { grid-template-columns:1fr; padding:14px; } .grid { grid-template-columns:1fr; } .wide { grid-column:auto; } header { padding:0 14px; } }
