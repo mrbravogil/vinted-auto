@@ -15,7 +15,7 @@ Iniciativa planificada para importar rutas de imágenes desde Excel, generar fic
 
 - **T1** — S1-S6 — Decidir formato XLSX primero, proveedor externo configurable, acceso a imágenes y confirmación de lote completo tras dry-run. Route: parent + user gate. Commit: `ec57d6c` + decisión 2026-12-14.
 - **T2** — S1-S6 — Implementar contrato e importador/exportador XLSX seguro. Route: parent inline. Commit: pending.
-- **T3** — S1-S6 — Implementar generación LLM estructurada, procedencia, validación y fallback determinista. Route: parent/worker after T1. Commit: pending.
+- **T3** — S1-S6 — Implementar generación LLM estructurada, procedencia, validación y fallback determinista. Route: parent inline. Commit: pending.
 - **T4** — S3-S6 — Implementar cola reanudable, idempotencia, cancelación y recibos. Route: parent/worker after T2. Commit: pending.
 - **T5** — S3-S6 — Crear skill Pi canónica con dry-run y permisos deny-by-default. Route: parent/worker after T4. Commit: pending.
 - **T6** — S3-S6 — Integrar la cola con la extensión Firefox y probar una fila sin publicar. Route: parent after T4-T5. Commit: pending.
@@ -29,3 +29,4 @@ Iniciativa planificada para importar rutas de imágenes desde Excel, generar fic
 - **L4** — La implementación queda pendiente de T1: formato XLSX/CSV, proveedor/modo LLM, acceso controlado a imágenes y confirmación por lote.
 - **L5** — Decisión del usuario: «XLSX primero, CSV después»; «Proveedor externo configurable»; «Lote completo». El lote requiere dry-run, confirmación única, ejecución secuencial y cancelación; publicar sigue siendo manual.
 - **L6** — T2 implementado con lector `read-excel-file` y escritor XLSX interno sin dependencia vulnerable. Verificación: 43 tests aprobados, `npm audit --omit=dev` sin vulnerabilidades y `git diff --check` limpio.
+- **L7** — T3 implementado con adaptador LLM proveedor-neutral, salida estructurada, fallback determinista y preservación de overrides. Verificación: 48 tests globales aprobados; no se llamó a ningún proveedor externo.

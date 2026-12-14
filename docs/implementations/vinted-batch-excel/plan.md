@@ -258,7 +258,8 @@ Cada ejecución registra `run_id`, `batch_id`, `row_id`, transición, timestamps
 | WU-01 | `hecha` | auditoría del MVP en borrador de planificador | 2026-12-14 |
 | WU-02 | `bloqueada` | decisión XLSX/CSV, LLM y filesystem pendiente | 2026-12-14 |
 | WU-03 | `hecha` | `extension/features/batch/xlsx-batch.js`, `test/xlsx-batch.test.mjs`; 43 tests globales aprobados | 2026-12-14 |
-| WU-04–WU-09 | `pendiente` | por crear | 2026-12-14 |
+| WU-04 | `hecha` | `extension/features/llm/llm-listing-generator.js`, `test/llm-listing-generator.test.mjs`; 48 tests globales aprobados | 2026-12-14 |
+| WU-05–WU-09 | `pendiente` | por crear | 2026-12-14 |
 
 ### Checklist inicial
 
@@ -278,13 +279,14 @@ Cada ejecución registra `run_id`, `batch_id`, `row_id`, transición, timestamps
 | 2026-12-14 | Lectura del MVP y planificación delegada | Reutilización y alcance | `documented` | No se ejecutó código nuevo de esta iniciativa. |
 | 2026-12-14 | `node --test test/xlsx-batch.test.mjs` | Contrato XLSX, validación y round-trip | aprobado: 4/4 | Se usa `read-excel-file` sin vulnerabilidades de producción; el escritor XLSX es interno y sin dependencia de ZIP externa. |
 | 2026-12-14 | `npm test && npm audit --omit=dev && git diff --check` | Suite completa y seguridad de dependencias | aprobado: 43 tests, 0 vulnerabilidades, diff limpio | No valida todavía un proveedor LLM ni Vinted real. |
+| 2026-12-14 | `node --test test/llm-listing-generator.test.mjs` y `npm test` | Adaptador LLM, validación estructurada, fallback y overrides | aprobado: 5 tests enfocados y 48 tests globales | No se llamó a ningún proveedor externo; la interfaz configurable queda sin credenciales. |
 
 ### Bloqueos y riesgos residuales
 
 | ID | Bloqueo | Impacto | Owner | Siguiente paso | Estado |
 |---|---|---|---|---|---|
 | BR-01 | Contrato XLSX implementado; faltan decisiones de proveedor LLM y acceso de imágenes para usarlo en lote | Bloquea WU-04 | Coordinador | Definir adaptador LLM y política de filesystem | `aceptado` |
-| BR-02 | Proveedor concreto, retención y transferencia de imágenes siguen sin seleccionar | Bloquea la activación del adaptador real | Usuario + coordinador | Implementar interfaz/mock y comparar proveedores antes de activar | `abierto` |
+| BR-02 | Proveedor concreto, retención y transferencia de imágenes siguen sin seleccionar | Bloquea la activación del adaptador real | Usuario + coordinador | Implementar interfaz/mock y comparar proveedores antes de activar | `aceptado` |
 | BR-03 | Persistencia real de borradores Vinted no acreditada | Bloquea `saved-draft` | Usuario + coordinador | Prueba manual en Fase 5 | `abierto` |
 | BR-04 | TOS/rate limits no documentados | Bloquea lote real | Coordinador | Verificar fuentes oficiales | `abierto` |
 
