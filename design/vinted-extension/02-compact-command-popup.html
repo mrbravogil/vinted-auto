@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Vinted Auto — Popup compacto</title>
+  <style>
+    :root {
+      color-scheme: dark;
+      --bg: #17191c;
+      --surface: #22252a;
+      --surface-2: #2a2e34;
+      --line: #3c424a;
+      --text: #f7f5f0;
+      --muted: #b7bec7;
+      --accent: #ff765f;
+      --accent-dark: #d94d3b;
+      --good: #69d29b;
+      --warn: #ffd166;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0; min-width: 320px; min-height: 680px;
+      background: var(--bg); color: var(--text);
+      font-family: ui-sans-serif, system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      font-size: 14px; line-height: 1.4;
+    }
+    button { font: inherit; }
+    button:focus-visible { outline: 3px solid #fff2a8; outline-offset: 3px; }
+    .popup { min-height: 680px; display: flex; flex-direction: column; }
+    header { display: flex; align-items: center; justify-content: space-between; padding: 16px; border-bottom: 1px solid var(--line); }
+    .brand { display: flex; align-items: center; gap: 9px; font-size: 15px; font-weight: 850; }
+    .mark { display: grid; place-items: center; width: 28px; height: 28px; border-radius: 9px; background: var(--accent); color: #28120e; font-weight: 950; }
+    .site { display: flex; align-items: center; gap: 6px; color: var(--good); font-size: 12px; font-weight: 750; }
+    .site::before { content: ""; width: 7px; height: 7px; border-radius: 50%; background: currentColor; }
+    main { flex: 1; padding: 15px 16px 18px; }
+    .context { margin: 0 0 5px; color: var(--muted); font-size: 12px; }
+    h1 { margin: 0; font-size: 20px; letter-spacing: -.02em; }
+    .product { display: flex; align-items: center; gap: 11px; margin-top: 14px; padding: 11px; border: 1px solid var(--line); border-radius: 12px; background: var(--surface); }
+    .thumb { position: relative; flex: 0 0 52px; height: 58px; overflow: hidden; border-radius: 8px; background: linear-gradient(140deg, #7d9696, #d6c8b3); }
+    .thumb::after { content: ""; position: absolute; width: 34px; height: 47px; left: 9px; top: 5px; border-radius: 10px 10px 4px 4px; background: #476c70; box-shadow: inset 0 0 0 4px #5f8587; }
+    .product strong { display: block; font-size: 13px; }
+    .product span { color: var(--muted); font-size: 11px; }
+    .change { margin-left: auto; border: 0; color: var(--accent); background: transparent; font-size: 12px; font-weight: 750; cursor: pointer; }
+    .progress { margin-top: 17px; }
+    .progress-head { display: flex; justify-content: space-between; gap: 12px; margin-bottom: 7px; font-size: 12px; }
+    .progress-head span:last-child { color: var(--muted); }
+    .track { height: 6px; overflow: hidden; border-radius: 999px; background: #383d44; }
+    .bar { width: 78%; height: 100%; background: linear-gradient(90deg, var(--accent), #ffaf73); }
+    .checks { margin: 18px 0 0; padding: 0; list-style: none; }
+    .check { display: grid; grid-template-columns: 24px 1fr auto; gap: 9px; align-items: center; padding: 11px 0; border-top: 1px solid var(--line); }
+    .check-icon { display: grid; place-items: center; width: 23px; height: 23px; border-radius: 7px; color: #10251c; background: var(--good); font-size: 12px; font-weight: 900; }
+    .check.warning .check-icon { color: #352700; background: var(--warn); }
+    .check strong { display: block; font-size: 13px; }
+    .check small { color: var(--muted); font-size: 11px; }
+    .count { color: var(--muted); font-size: 11px; }
+    .alert { margin-top: 15px; padding: 11px; border: 1px solid #695b31; border-radius: 10px; color: #ffe6a1; background: #2d291e; font-size: 12px; }
+    .primary { width: 100%; min-height: 48px; margin-top: 15px; border: 0; border-radius: 10px; color: #28120e; background: var(--accent); font-weight: 900; cursor: pointer; }
+    .primary:hover { background: #ff927f; }
+    .secondary { width: 100%; min-height: 42px; margin-top: 8px; border: 1px solid var(--line); border-radius: 10px; color: var(--text); background: transparent; font-weight: 750; cursor: pointer; }
+    .guard { display: flex; gap: 8px; margin: 13px 2px 0; color: var(--muted); font-size: 11px; }
+    .guard b { color: var(--good); }
+    footer { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 1px solid var(--line); background: #141619; }
+    footer button { min-height: 52px; border: 0; border-right: 1px solid var(--line); color: var(--muted); background: transparent; font-size: 11px; cursor: pointer; }
+    footer button:last-child { border-right: 0; }
+    footer button[aria-current="page"] { color: var(--text); box-shadow: inset 0 2px var(--accent); }
+    @media (max-width: 350px) { header, main { padding-left: 12px; padding-right: 12px; } }
+    @media (prefers-reduced-motion: reduce) { *, *::before, *::after { transition: none !important; } }
+  </style>
+</head>
+<body>
+  <section class="popup" aria-labelledby="page-title">
+    <header>
+      <div class="brand"><span class="mark" aria-hidden="true">V</span>Vinted Auto</div>
+      <div class="site">Formulario detectado</div>
+    </header>
+    <main>
+      <p class="context">Acción disponible</p>
+      <h1 id="page-title">Completar este anuncio</h1>
+
+      <section class="product" aria-label="Borrador seleccionado">
+        <div class="thumb" role="img" aria-label="Vista ilustrativa de una chaqueta vaquera"></div>
+        <div><strong>Chaqueta vaquera Levi's</strong><span>Lista para revisar · 32 €</span></div>
+        <button class="change" type="button">Cambiar</button>
+      </section>
+
+      <div class="progress" aria-label="Preparación del borrador: 78 por ciento">
+        <div class="progress-head"><strong>Preparación</strong><span>7 de 9 campos</span></div>
+        <div class="track"><div class="bar"></div></div>
+      </div>
+
+      <ul class="checks">
+        <li class="check"><span class="check-icon" aria-hidden="true">✓</span><div><strong>Textos</strong><small>Título y descripción</small></div><span class="count">2 campos</span></li>
+        <li class="check"><span class="check-icon" aria-hidden="true">✓</span><div><strong>Detalles</strong><small>Marca, talle, estado y precio</small></div><span class="count">5 campos</span></li>
+        <li class="check warning"><span class="check-icon" aria-hidden="true">!</span><div><strong>Revisión manual</strong><small>Categoría y fotografías</small></div><span class="count">2 pendientes</span></li>
+      </ul>
+
+      <div class="alert" role="status">La categoría de Vinted cambió o no coincide exactamente. No se completará automáticamente.</div>
+      <button class="primary" type="button">Completar 7 campos seguros</button>
+      <button class="secondary" type="button">Abrir borrador local</button>
+      <p class="guard"><b aria-hidden="true">●</b><span>Publicar seguirá siendo una acción manual dentro de Vinted.</span></p>
+    </main>
+    <footer aria-label="Navegación de la extensión">
+      <button aria-current="page" type="button">Preparar</button>
+      <button type="button">Borradores</button>
+      <button type="button">Ajustes</button>
+    </footer>
+  </section>
+</body>
+</html>
