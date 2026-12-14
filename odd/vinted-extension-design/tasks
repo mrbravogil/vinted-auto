@@ -49,7 +49,7 @@ El comprador pagará los gastos de envío
 ## Tasks
 
 - **T1** — S1-S4 — Documentar fases, entregables, dependencias, criterios de aceptación y límites de seguridad. Route: parent inline. Commit: `c3679c6`.
-- **T2** — S2-S5 — Diseñar tres direcciones visuales y adaptar `03-review-workbench.html` a los campos reales del formulario de producto. Route: parent inline with gentle-design. Commits: `9e63bbd`, `65c2f94`; reopened, next commit pending.
+- **T2** — S2-S5 — Diseñar tres direcciones visuales y adaptar `03-review-workbench.html` a los campos reales del formulario de producto. Route: parent inline with gentle-design. Commits: `9e63bbd`, `65c2f94`, `ae7fc90`.
 - **T3** — S1-S4 — Verificar estructura documental, accesibilidad básica y coherencia entre fases, plan y artboards. Route: parent inline. Commit: `65c2f94`.
 
 ## Log
@@ -60,3 +60,4 @@ El comprador pagará los gastos de envío
 - **L4** — Decisión del usuario: «Panel lateral guiado». `01-guided-side-panel.html` será la dirección base para la futura implementación; los otros artboards permanecen como alternativas.
 - **L5** — El usuario proporcionó la estructura real del formulario «Subir artículo»: fotos; título; descripción opcional; categoría; marca; talla; dos medidas en cm; estado; color; material recomendado; precio; y tamaños de paquete pequeño, mediano, grande o grande y pesado, con gastos de envío pagados por el comprador.
 - **L6** — Decisión corregida del usuario: «okai, he elegido la tercera». `03-review-workbench.html` reemplaza al panel guiado como dirección elegida; los otros artboards permanecen como alternativas.
+- **L7** — La mesa de revisión incorpora los campos observados de «Subir artículo» y fue verificada con 5 pruebas aprobadas, render de escritorio sin desbordamiento y render estrecho sin desbordamiento horizontal.
