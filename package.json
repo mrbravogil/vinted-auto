@@ -9,5 +9,8 @@
   },
   "devDependencies": {
     "playwright": "^1.66.0"
+  },
+  "dependencies": {
+    "read-excel-file": "^9.3.27"
   }
 }

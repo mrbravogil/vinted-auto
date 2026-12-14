@@ -63,7 +63,9 @@ Una skill local preparará los datos de cada fila y la extensión completará lo
 | DEC-02 | Extender el contrato de borrador existente con un adaptador de lote. | Segundo modelo incompatible. | Evita duplicación y migraciones innecesarias. | Si el esquema requiere una versión mayor. |
 | DEC-03 | Separar generado, editado y confirmado. | Tratar output LLM como definitivo. | Necesario para auditoría y revisión humana. | Sólo con cambio explícito del gate humano. |
 | DEC-04 | Usar `prepared-for-review` hasta verificar persistencia en Vinted. | Llamarlo `saved-draft`. | No existe evidencia suficiente. | Tras prueba manual reproducible. |
-| DEC-05 | Elegir un formato inicial después de comparar XLSX y CSV. | Implementar ambos inmediatamente. | Reduce superficie y ambigüedad. | Cuando haya casos de uso concretos para segundo formato. |
+| DEC-05 | Implementar XLSX primero y dejar CSV como extensión posterior. | Implementar ambos inmediatamente. | El usuario editará directamente en Excel; el modelo lógico seguirá separado del formato. | Cuando exista un caso de uso concreto para CSV. |
+| DEC-06 | Proveedor LLM externo configurable, con autorización explícita por ejecución. | Fijar un proveedor o usar sólo LLM local. | Permite visión desde el primer flujo sin acoplar la arquitectura ni enviar imágenes por defecto. | Si la privacidad, retención, cuota o coste no resultan aceptables. |
+| DEC-07 | Confirmación única tras dry-run del lote completo; ejecución secuencial y cancelable. | Confirmación por fila o lotes pequeños. | El usuario prioriza automatizar todos los borradores del Excel manteniendo publicación manual. | Si la prueba real muestra errores, límites o comportamiento ambiguo. |
 
 ## 3. Contexto y evidencia
 
@@ -71,6 +73,7 @@ Una skill local preparará los datos de cada fila y la extensión completará lo
 - **Fuente de requisitos:** [user story](user-story.md) y decisión del usuario registrada en el historial ODD.
 - **Plan relacionado:** [MVP de extensión](../../odd/tasks/vinted-extension-mvp.md).
 - **Gaps:** [gaps de la iniciativa](../../gaps/vinted-batch-excel.md).
+- **Decisiones confirmadas por el usuario (2026-12-14):** XLSX primero y CSV después; proveedor externo configurable; dry-run y confirmación única para el lote completo.
 - **Supuestos por validar:**
 
 | ID | Supuesto | Verificación | Qué bloquea | Si es falso |
@@ -254,13 +257,14 @@ Cada ejecución registra `run_id`, `batch_id`, `row_id`, transición, timestamps
 |---|---|---|---|
 | WU-01 | `hecha` | auditoría del MVP en borrador de planificador | 2026-12-14 |
 | WU-02 | `bloqueada` | decisión XLSX/CSV, LLM y filesystem pendiente | 2026-12-14 |
-| WU-03–WU-09 | `pendiente` | por crear | 2026-12-14 |
+| WU-03 | `hecha` | `extension/features/batch/xlsx-batch.js`, `test/xlsx-batch.test.mjs`; 43 tests globales aprobados | 2026-12-14 |
+| WU-04–WU-09 | `pendiente` | por crear | 2026-12-14 |
 
 ### Checklist inicial
 
-- [ ] T-01 — Decidir formato de archivo y contrato.
-- [ ] T-02 — Decidir proveedor/modo LLM y privacidad.
-- [ ] T-03 — Implementar importación/exportación.
+- [x] T-01 — Decidir formato XLSX primero, proveedor externo configurable y confirmación de lote completo tras dry-run.
+- [ ] T-02 — Definir proveedor concreto, privacidad y contrato LLM.
+- [ ] T-03 — Implementar importación/exportación XLSX.
 - [ ] T-04 — Implementar generación estructurada y fallback.
 - [ ] T-05 — Implementar cola y recibos.
 - [ ] T-06 — Crear y validar skill Pi.
@@ -272,13 +276,15 @@ Cada ejecución registra `run_id`, `batch_id`, `row_id`, transición, timestamps
 | Fecha | Procedimiento | Alcance | Resultado | Limitaciones |
 |---|---|---|---|---|
 | 2026-12-14 | Lectura del MVP y planificación delegada | Reutilización y alcance | `documented` | No se ejecutó código nuevo de esta iniciativa. |
+| 2026-12-14 | `node --test test/xlsx-batch.test.mjs` | Contrato XLSX, validación y round-trip | aprobado: 4/4 | Se usa `read-excel-file` sin vulnerabilidades de producción; el escritor XLSX es interno y sin dependencia de ZIP externa. |
+| 2026-12-14 | `npm test && npm audit --omit=dev && git diff --check` | Suite completa y seguridad de dependencias | aprobado: 43 tests, 0 vulnerabilidades, diff limpio | No valida todavía un proveedor LLM ni Vinted real. |
 
 ### Bloqueos y riesgos residuales
 
 | ID | Bloqueo | Impacto | Owner | Siguiente paso | Estado |
 |---|---|---|---|---|---|
-| BR-01 | Formato XLSX/CSV no decidido | Bloquea WU-03 | Usuario + coordinador | Elegir formato inicial | `abierto` |
-| BR-02 | Proveedor LLM y transferencia de imágenes no decididos | Bloquea WU-04 | Usuario + coordinador | Comparar modos | `abierto` |
+| BR-01 | Contrato XLSX implementado; faltan decisiones de proveedor LLM y acceso de imágenes para usarlo en lote | Bloquea WU-04 | Coordinador | Definir adaptador LLM y política de filesystem | `aceptado` |
+| BR-02 | Proveedor concreto, retención y transferencia de imágenes siguen sin seleccionar | Bloquea la activación del adaptador real | Usuario + coordinador | Implementar interfaz/mock y comparar proveedores antes de activar | `abierto` |
 | BR-03 | Persistencia real de borradores Vinted no acreditada | Bloquea `saved-draft` | Usuario + coordinador | Prueba manual en Fase 5 | `abierto` |
 | BR-04 | TOS/rate limits no documentados | Bloquea lote real | Coordinador | Verificar fuentes oficiales | `abierto` |
 

@@ -13,8 +13,8 @@ Iniciativa planificada para importar rutas de imágenes desde Excel, generar fic
 
 ## Tasks
 
-- **T1** — S1-S6 — Decidir formato inicial, proveedor/modo LLM, acceso a imágenes y política de confirmación. Route: parent + user gate. Commit: pending.
-- **T2** — S1-S6 — Implementar contrato e importador/exportador Excel. Route: parent/worker after T1. Commit: pending.
+- **T1** — S1-S6 — Decidir formato XLSX primero, proveedor externo configurable, acceso a imágenes y confirmación de lote completo tras dry-run. Route: parent + user gate. Commit: `ec57d6c` + decisión 2026-12-14.
+- **T2** — S1-S6 — Implementar contrato e importador/exportador XLSX seguro. Route: parent inline. Commit: pending.
 - **T3** — S1-S6 — Implementar generación LLM estructurada, procedencia, validación y fallback determinista. Route: parent/worker after T1. Commit: pending.
 - **T4** — S3-S6 — Implementar cola reanudable, idempotencia, cancelación y recibos. Route: parent/worker after T2. Commit: pending.
 - **T5** — S3-S6 — Crear skill Pi canónica con dry-run y permisos deny-by-default. Route: parent/worker after T4. Commit: pending.
@@ -27,3 +27,5 @@ Iniciativa planificada para importar rutas de imágenes desde Excel, generar fic
 - **L2** — El planificador delegado de solo lectura propuso `NN-VINTED-001`, user story, fases, contratos, riesgos y gates; no modificó archivos ni ejecutó tests.
 - **L3** — Artefactos iniciales creados: `docs/implementations/vinted-batch-excel/user-story.md`, `plan.md` y `docs/gaps/vinted-batch-excel.md`.
 - **L4** — La implementación queda pendiente de T1: formato XLSX/CSV, proveedor/modo LLM, acceso controlado a imágenes y confirmación por lote.
+- **L5** — Decisión del usuario: «XLSX primero, CSV después»; «Proveedor externo configurable»; «Lote completo». El lote requiere dry-run, confirmación única, ejecución secuencial y cancelación; publicar sigue siendo manual.
+- **L6** — T2 implementado con lector `read-excel-file` y escritor XLSX interno sin dependencia vulnerable. Verificación: 43 tests aprobados, `npm audit --omit=dev` sin vulnerabilidades y `git diff --check` limpio.
