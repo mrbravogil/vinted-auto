@@ -64,3 +64,4 @@ El comprador pagará los gastos de envío
 - **L4** — Los writers no pudieron preparar el repositorio Git anidado desde la raíz segura de la sesión; T2-T4 se implementaron inline respetando las mismas superficies disjuntas.
 - **L5** — Verificación observada: 32 pruebas aprobadas; `web-ext lint` con 0 errores, 0 avisos y 0 warnings; recorrido funcional con `photos/camisetarayas.jpeg` que preservó el original, generó una variante y produjo 11 campos seguros, 2 manuales y 0 pendientes.
 - **L6** — Frontera alcanzada: el manifiesto no tiene `host_permissions` ni `content_scripts`. El siguiente paso requiere cargar la extensión temporal en Firefox e inspeccionar el DOM real de Vinted con la sesión del usuario.
+- **L7** — Interacción observada en Firefox: el usuario confirmó que aparece «formulario detectado» en la página real «Subir artículo». La detección read-only funciona; aún no se escribieron campos.
