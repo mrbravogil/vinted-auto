@@ -285,6 +285,8 @@ Cada ejecución registra `run_id`, `batch_id`, `row_id`, transición, timestamps
 | 2026-12-14 | `npm test && npm audit --omit=dev && git diff --check` | Suite completa y seguridad de dependencias | aprobado: 43 tests, 0 vulnerabilidades, diff limpio | No valida todavía un proveedor LLM ni Vinted real. |
 | 2026-12-14 | `node --test test/llm-listing-generator.test.mjs` y `npm test` | Adaptador LLM, validación estructurada, fallback y overrides | aprobado: 5 tests enfocados y 48 tests globales | No se llamó a ningún proveedor externo; la interfaz configurable queda sin credenciales. |
 | 2026-12-14 | `npm test && npm audit --omit=dev && git diff --check` | Cola, skill, runner y regresiones | aprobado: 55 tests, 0 vulnerabilidades, diff limpio | La cola aún no está conectada a un proveedor LLM ni a la extensión real por lote. |
+| 2026-12-14 | Prueba Playwright local: importar `/tmp/vinted-batch-input.xlsx` en `workbench/index.html` | Importación XLSX en la mesa Firefox y creación de borrador local | aprobado: 1 fila importada; título y descripción visibles | No accede a Vinted; la extensión real por lote sigue pendiente. |
+| 2026-12-14 | `npm test && npm audit --omit=dev && npx --yes web-ext lint --source-dir extension --warnings-as-errors && git diff --check` | Bundle browser del lector XLSX y paquete Firefox | aprobado: 55 tests, 0 vulnerabilidades, 0 warnings, diff limpio | No valida proveedor LLM externo ni persistencia real de borradores Vinted. |
 
 ### Bloqueos y riesgos residuales
 

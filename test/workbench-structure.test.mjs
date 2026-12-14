@@ -47,6 +47,6 @@ test('workbench imports domain modules rather than embedding Vinted selectors', 
   assert.match(source, /photo-pipeline\.js/);
   assert.match(source, /listing-generator\.js/);
   assert.match(source, /review-mapping\.js/);
-  assert.match(source, /browser-import\.js/);
+  assert.match(source, /browser-import\.bundle\.js/);
   assert.doesNotMatch(source, /querySelector\([^)]*vinted/i);
 });

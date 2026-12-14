@@ -4,7 +4,7 @@ import { createPhotoRecord, processPhoto } from '../features/photos/photo-pipeli
 import { buildListingSuggestions, formatPrice, reviewReadiness } from '../features/listing/listing-generator.js';
 import { buildReviewModel } from '../features/review/review-mapping.js';
 import { VINTED_PRODUCT_FIELDS } from '../fixtures/vinted-product-form.js';
-import { readBatchFile } from '../features/batch/browser-import.js';
+import { readBatchFile } from '../features/batch/browser-import.bundle.js';
 
 const elements = Object.fromEntries([...document.querySelectorAll('[id]')].map((element) => [element.id, element]));
 const availableFields = VINTED_PRODUCT_FIELDS.map(({ key }) => key);
