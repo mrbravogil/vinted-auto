@@ -16,9 +16,10 @@ async function latestDraft() {
       const transaction = database.transaction(STORE_NAME, 'readonly');
       const request = transaction.objectStore(STORE_NAME).getAll();
       request.addEventListener('success', () => {
-        const drafts = request.result.filter(({ status }) => status !== 'archived');
-        drafts.sort((left, right) => String(right.updatedAt).localeCompare(String(left.updatedAt)));
-        resolve(drafts[0] ?? null);
+        const drafts = request.result
+          .filter(({ status, listing }) => status !== 'archived' && String(listing?.title ?? '').trim())
+          .sort((left, right) => String(right.updatedAt).localeCompare(String(left.updatedAt)));
+        resolve(drafts[0] ?? { error: 'No hay un borrador con título guardado en Vinted Auto.' });
       }, { once: true });
       request.addEventListener('error', () => reject(request.error), { once: true });
     });
