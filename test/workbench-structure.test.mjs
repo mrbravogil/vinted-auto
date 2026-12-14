@@ -12,9 +12,10 @@ test('manifest keeps the integration read-only and scoped to Vinted Spain', asyn
   assert.deepEqual(manifest.host_permissions, ['https://www.vinted.es/*']);
   assert.deepEqual(manifest.content_scripts, [{
     matches: ['https://www.vinted.es/*'],
-    js: ['content/listing-detector.js'],
+    js: ['content/safe-field-filler-runtime.js', 'content/listing-detector.js'],
     run_at: 'document_idle',
   }]);
+  assert.deepEqual(manifest.background, { scripts: ['background.js'] });
   assert.equal(manifest.sidebar_action.default_panel, 'workbench/index.html');
   assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions, {
     required: ['none'],
