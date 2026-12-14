@@ -88,13 +88,35 @@
     groupList.append(item);
   }
 
+  const complete = document.createElement('button');
+  complete.type = 'button';
+  complete.textContent = 'Completar campos seguros';
+  complete.setAttribute('aria-label', 'Completar campos seguros con el último borrador local');
+  complete.addEventListener('click', async () => {
+    complete.disabled = true;
+    complete.textContent = 'Preparando…';
+    try {
+      const draft = await browser.runtime.sendMessage({ type: 'get-latest-draft' });
+      if (!draft || draft.error) throw new Error(draft?.error ?? 'No hay un borrador local disponible.');
+      const controls = globalThis.VintedAutoSafeFieldFiller.discoverLabeledControls(document);
+      const result = globalThis.VintedAutoSafeFieldFiller.fillSafeFields(controls, draft);
+      notice.textContent = `${result.filled.length} campos completados. Fotos y categoría quedan para revisión manual.`;
+      complete.textContent = 'Campos seguros completados';
+      complete.dataset.result = JSON.stringify(result);
+    } catch (error) {
+      notice.textContent = `No se completaron campos: ${error.message}`;
+      complete.textContent = 'Reintentar campos seguros';
+      complete.disabled = false;
+    }
+  });
+
   const dismiss = document.createElement('button');
   dismiss.type = 'button';
   dismiss.textContent = 'Ocultar panel';
   dismiss.setAttribute('aria-label', 'Ocultar panel de Vinted Auto');
   dismiss.addEventListener('click', () => panel.remove(), { once: true });
 
-  section.append(heading, notice, groupList, dismiss);
+  section.append(heading, notice, groupList, complete, dismiss);
   shadow.append(style, section);
   document.body.append(panel);
 })();

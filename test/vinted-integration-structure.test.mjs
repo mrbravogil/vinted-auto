@@ -11,9 +11,10 @@ test('manifest limits the read-only content script to Vinted Spain pages', async
   assert.deepEqual(manifest.host_permissions, ['https://www.vinted.es/*']);
   assert.deepEqual(manifest.content_scripts, [{
     matches: ['https://www.vinted.es/*'],
-    js: ['content/listing-detector.js'],
+    js: ['content/safe-field-filler-runtime.js', 'content/listing-detector.js'],
     run_at: 'document_idle',
   }]);
+  assert.deepEqual(manifest.background, { scripts: ['background.js'] });
   assert.deepEqual(manifest.permissions, ['storage']);
 });
 
@@ -37,8 +38,13 @@ test('detector adds an accessible dismissible panel without network or form acti
   assert.match(source, /aria-live/);
   assert.match(source, /aria-label/);
   assert.match(source, /Ocultar/);
+  assert.match(source, /Completar campos seguros/);
+  assert.match(source, /get-latest-draft/);
+  const runtime = await read('content/safe-field-filler-runtime.js');
+  assert.match(runtime, /publishAttempted/);
   assert.match(source, /remove\(\)/);
   assert.match(source, /document\.body\.append/);
   assert.doesNotMatch(source, /\b(?:fetch|XMLHttpRequest|sendBeacon|WebSocket)\b/);
+  assert.doesNotMatch(source, /\b(?:Publicar|Enviar|Aceptar oferta)\b/i);
   assert.doesNotMatch(source, /\bcookie\b|\.submit\s*\(/i);
 });

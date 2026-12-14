@@ -8,10 +8,13 @@
   "content_scripts": [
     {
       "matches": ["https://www.vinted.es/*"],
-      "js": ["content/listing-detector.js"],
+      "js": ["content/safe-field-filler-runtime.js", "content/listing-detector.js"],
       "run_at": "document_idle"
     }
   ],
+  "background": {
+    "scripts": ["background.js"]
+  },
   "action": {
     "default_title": "Abrir Vinted Auto",
     "default_popup": "popup/index.html"
