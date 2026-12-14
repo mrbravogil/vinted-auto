@@ -4,11 +4,111 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Vinted Auto — Mesa de revisión</title>
+  <link rel="stylesheet" href="styles.css">
 </head>
 <body>
-  <main>
-    <h1>Mesa de revisión</h1>
-    <p>La aplicación local se está preparando. La conexión con Vinted permanece desactivada.</p>
+  <header class="topbar">
+    <div class="brand"><span class="logo" aria-hidden="true">V</span><strong>Vinted Auto</strong></div>
+    <div class="draft-picker">
+      <label for="draft-select">Borrador</label>
+      <select id="draft-select"></select>
+      <button id="new-draft" class="ghost light" type="button">Nuevo</button>
+    </div>
+    <div class="boundary"><span aria-hidden="true"></span>Conexión con Vinted desactivada</div>
+  </header>
+
+  <main class="layout">
+    <section class="workspace" aria-labelledby="page-title">
+      <div class="workspace-head">
+        <div>
+          <p class="kicker">Borrador local</p>
+          <h1 id="page-title">Preparar artículo</h1>
+          <p id="status-message" class="subtitle" aria-live="polite">Los cambios se guardan únicamente en este navegador.</p>
+        </div>
+        <button id="save-draft" class="ghost" type="button">Guardar borrador</button>
+      </div>
+
+      <div class="workspace-content">
+        <section class="photo-editor" aria-labelledby="photos-title">
+          <div class="section-heading">
+            <div><p class="kicker">Paso 1</p><h2 id="photos-title">Fotografías</h2></div>
+            <label class="file-button" for="photo-input">Añadir foto</label>
+            <input id="photo-input" type="file" accept="image/jpeg,image/png,image/webp" hidden>
+          </div>
+
+          <div class="preview-shell">
+            <canvas id="photo-preview" width="520" height="620" aria-label="Vista previa de la fotografía"></canvas>
+            <p id="photo-empty">Seleccioná una fotografía para comenzar.</p>
+          </div>
+
+          <div class="photo-controls">
+            <label>Rotación
+              <select id="rotation">
+                <option value="0">0°</option><option value="90">90°</option><option value="180">180°</option><option value="270">270°</option>
+              </select>
+            </label>
+            <label>Exposición <output id="exposure-value">0.00</output>
+              <input id="exposure" type="range" min="-1" max="1" step="0.05" value="0">
+            </label>
+            <label>Contraste <output id="contrast-value">0.00</output>
+              <input id="contrast" type="range" min="-1" max="1" step="0.05" value="0">
+            </label>
+          </div>
+          <button id="apply-photo" class="secondary" type="button" disabled>Crear variante y aprobar</button>
+          <div id="photo-quality" class="quality" aria-live="polite">El original siempre se conserva.</div>
+        </section>
+
+        <section class="listing-editor" aria-labelledby="listing-title">
+          <div class="section-heading"><div><p class="kicker">Paso 2</p><h2 id="listing-title">Ficha del producto</h2></div></div>
+          <div class="form-grid">
+            <label class="wide">Tipo de prenda
+              <input id="garment-type" type="text" placeholder="Ej. Camiseta a rayas">
+            </label>
+            <label class="wide">Título
+              <input id="title" type="text" maxlength="100">
+            </label>
+            <label class="wide">Descripción (opcional)
+              <textarea id="description" rows="5"></textarea>
+            </label>
+            <label>Categoría <input id="category" type="text"></label>
+            <label>Marca <input id="brand" type="text"></label>
+            <label>Talla <input id="size" type="text"></label>
+            <label>Estado <input id="condition" type="text"></label>
+            <label>Color <input id="color" type="text"></label>
+            <label>Material <input id="material" type="text"></label>
+            <label>Ancho (cm) <input id="width-cm" type="number" min="0" step="0.1"></label>
+            <label>Largo (cm) <input id="length-cm" type="number" min="0" step="0.1"></label>
+            <label>Precio (€) <input id="price" type="number" min="0" step="0.01"></label>
+            <label>Tamaño del paquete
+              <select id="package-size"><option value="">Sin confirmar</option></select>
+            </label>
+            <label class="wide">Defectos o detalles que deben declararse
+              <textarea id="defects" rows="2"></textarea>
+            </label>
+          </div>
+          <div class="editor-actions">
+            <button id="generate-copy" class="secondary" type="button">Generar título y descripción</button>
+            <span class="shipping-note">El comprador paga los gastos de envío.</span>
+          </div>
+        </section>
+      </div>
+    </section>
+
+    <aside class="review" aria-labelledby="review-title">
+      <div class="review-head">
+        <p class="kicker">Paso 3</p>
+        <h2 id="review-title">Revisar «Subir artículo»</h2>
+        <p>Comparación local contra un fixture. Todavía no se accede a Vinted.</p>
+      </div>
+      <div id="review-fields" class="review-fields"></div>
+      <div id="review-summary" class="review-summary" role="status"></div>
+      <div class="review-actions">
+        <button id="refresh-review" class="primary" type="button">Actualizar revisión</button>
+        <p>No existe ninguna acción para publicar o enviar.</p>
+      </div>
+    </aside>
   </main>
+
+  <script type="module" src="app.js"></script>
 </body>
 </html>
