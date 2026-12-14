@@ -4,6 +4,14 @@
   "version": "0.1.0",
   "description": "Prepara borradores y revisa fichas antes de completar Vinted manualmente.",
   "permissions": ["storage"],
+  "host_permissions": ["https://www.vinted.es/*"],
+  "content_scripts": [
+    {
+      "matches": ["https://www.vinted.es/*"],
+      "js": ["content/listing-detector.js"],
+      "run_at": "document_idle"
+    }
+  ],
   "action": {
     "default_title": "Abrir Vinted Auto",
     "default_popup": "popup/index.html"

@@ -5,12 +5,16 @@ import test from 'node:test';
 const extensionRoot = new URL('../extension/', import.meta.url);
 const read = (path) => readFile(new URL(path, extensionRoot), 'utf8');
 
-test('manifest remains local-only before the Vinted integration boundary', async () => {
+test('manifest keeps the integration read-only and scoped to Vinted Spain', async () => {
   const manifest = JSON.parse(await read('manifest.json'));
 
   assert.deepEqual(manifest.permissions, ['storage']);
-  assert.equal('host_permissions' in manifest, false);
-  assert.equal('content_scripts' in manifest, false);
+  assert.deepEqual(manifest.host_permissions, ['https://www.vinted.es/*']);
+  assert.deepEqual(manifest.content_scripts, [{
+    matches: ['https://www.vinted.es/*'],
+    js: ['content/listing-detector.js'],
+    run_at: 'document_idle',
+  }]);
   assert.equal(manifest.sidebar_action.default_panel, 'workbench/index.html');
   assert.deepEqual(manifest.browser_specific_settings.gecko.data_collection_permissions, {
     required: ['none'],
