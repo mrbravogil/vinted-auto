@@ -27,7 +27,7 @@ test('workbench exposes local draft, photo, listing and review controls', async 
   const html = await read('workbench/index.html');
 
   for (const id of [
-    'draft-select', 'new-draft', 'photo-input', 'photo-preview',
+    'draft-select', 'new-draft', 'batch-input', 'photo-input', 'photo-preview',
     'rotation', 'exposure', 'contrast', 'apply-photo',
     'garment-type', 'title', 'description', 'category', 'brand', 'size',
     'width-cm', 'length-cm', 'condition', 'color', 'material', 'price',
@@ -47,5 +47,6 @@ test('workbench imports domain modules rather than embedding Vinted selectors', 
   assert.match(source, /photo-pipeline\.js/);
   assert.match(source, /listing-generator\.js/);
   assert.match(source, /review-mapping\.js/);
+  assert.match(source, /browser-import\.js/);
   assert.doesNotMatch(source, /querySelector\([^)]*vinted/i);
 });

@@ -262,7 +262,8 @@ Cada ejecución registra `run_id`, `batch_id`, `row_id`, transición, timestamps
 | WU-05 | `hecha` | `extension/features/batch/batch-queue.js`, `test/batch-queue.test.mjs`; cola secuencial, dry-run, cancelación e idempotencia básica verificados | 2026-12-14 |
 | WU-06 | `hecha` | `skills/vinted-batch-preparer/SKILL.md`, `test/batch-skill.test.mjs`; skill con dry-run, confirmación y límites verificada | 2026-12-14 |
 | WU-07 | `hecha` | `extension/features/batch/batch-runner.js`, `test/batch-runner.test.mjs`; XLSX→fallback/generación→dry-run y error de imagen verificados | 2026-12-14 |
-| WU-08–WU-09 | `pendiente` | por crear | 2026-12-14 |
+| WU-08 | `en curso` | La mesa local ya permite importar XLSX y crear borradores locales; falta consumir una fila desde la extensión en Vinted | 2026-12-14 |
+| WU-09 | `pendiente` | por crear | 2026-12-14 |
 
 ### Checklist inicial
 
@@ -291,7 +292,7 @@ Cada ejecución registra `run_id`, `batch_id`, `row_id`, transición, timestamps
 |---|---|---|---|---|---|
 | BR-01 | Contrato XLSX implementado; faltan decisiones de proveedor LLM y acceso de imágenes para usarlo en lote | Bloquea WU-04 | Coordinador | Definir adaptador LLM y política de filesystem | `aceptado` |
 | BR-02 | Proveedor concreto, retención y transferencia de imágenes siguen sin seleccionar | Bloquea la activación del adaptador real | Usuario + coordinador | Implementar interfaz/mock y comparar proveedores antes de activar | `aceptado` |
-| BR-05 | La skill ya tiene runner local XLSX→dry-run, pero aún no está conectada a la extensión real | Bloquea la preparación Vinted por lote | Coordinador | Integrar WU-08 y probar una fila real sin publicar | `abierto` |
+| BR-05 | La skill ya tiene runner local XLSX→dry-run y la mesa importa XLSX, pero aún no está conectada a la extensión real en lote | Bloquea la preparación Vinted por lote | Coordinador | Integrar WU-08 con la cola y probar una fila real sin publicar | `abierto` |
 | BR-03 | Persistencia real de borradores Vinted no acreditada | Bloquea `saved-draft` | Usuario + coordinador | Prueba manual en Fase 5 | `abierto` |
 | BR-04 | TOS/rate limits no documentados | Bloquea lote real | Coordinador | Verificar fuentes oficiales | `abierto` |
 

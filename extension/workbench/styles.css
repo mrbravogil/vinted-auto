@@ -36,6 +36,7 @@ h1, h2 { margin: 0; letter-spacing: -.02em; }
 h1 { font-size: 23px; }
 h2 { font-size: 18px; }
 .subtitle { margin: 5px 0 0; color: var(--muted); font-size: 12px; }
+.head-actions { display: flex; align-items: center; gap: 8px; }
 .ghost, .secondary, .primary, .file-button { min-height: 40px; border-radius: 9px; font-weight: 750; cursor: pointer; }
 .ghost { padding: 0 14px; border: 1px solid #9da9c5; color: var(--ink); background: white; }
 .ghost.light { min-height: 36px; border-color: #697592; color: white; background: transparent; }

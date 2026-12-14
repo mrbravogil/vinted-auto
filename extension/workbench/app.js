@@ -4,6 +4,7 @@ import { createPhotoRecord, processPhoto } from '../features/photos/photo-pipeli
 import { buildListingSuggestions, formatPrice, reviewReadiness } from '../features/listing/listing-generator.js';
 import { buildReviewModel } from '../features/review/review-mapping.js';
 import { VINTED_PRODUCT_FIELDS } from '../fixtures/vinted-product-form.js';
+import { readBatchFile } from '../features/batch/browser-import.js';
 
 const elements = Object.fromEntries([...document.querySelectorAll('[id]')].map((element) => [element.id, element]));
 const availableFields = VINTED_PRODUCT_FIELDS.map(({ key }) => key);
@@ -89,6 +90,29 @@ async function saveDraft(message = 'Borrador guardado localmente.') {
   await refreshDraftList(currentDraft.id);
   setStatus(message);
   renderReview();
+}
+
+async function importBatchFile(file) {
+  try {
+    const rows = await readBatchFile(file);
+    for (const row of rows) {
+      const draft = createDraft({ id: `batch-${row.row_id}`, now: new Date().toISOString() });
+      draft.status = row.status || 'awaiting-user-edit';
+      draft.imagePath = row.image_path;
+      draft.garmentType = '';
+      draft.listing = {
+        ...draft.listing,
+        title: row.user_override_title || row.generated_title || '',
+        description: row.user_override_description || row.generated_description || row.short_description || '',
+      };
+      await repository.save(draft);
+    }
+    await refreshDraftList(`batch-${rows[0]?.row_id}`);
+    await loadDraft(`batch-${rows[0]?.row_id}`);
+    setStatus(`${rows.length} filas importadas como borradores locales. Revisá las sugerencias antes de preparar Vinted.`);
+  } catch (error) {
+    setStatus(`No se pudo importar el Excel: ${error.message}`);
+  }
 }
 
 async function createNewDraft() {
@@ -265,6 +289,11 @@ function renderReview() {
 
 function bindEvents() {
   elements['new-draft'].addEventListener('click', createNewDraft);
+  elements['batch-input'].addEventListener('change', (event) => {
+    const [file] = event.target.files;
+    if (file) importBatchFile(file);
+    event.target.value = '';
+  });
   elements['save-draft'].addEventListener('click', () => saveDraft());
   elements['draft-select'].addEventListener('change', (event) => loadDraft(event.target.value));
   elements['photo-input'].addEventListener('change', (event) => {
