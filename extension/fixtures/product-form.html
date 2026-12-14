@@ -1,0 +1,50 @@
+<!doctype html>
+<html lang="es">
+<head>
+  <meta charset="utf-8">
+  <title>Fixture local — Subir artículo</title>
+</head>
+<body>
+  <main>
+    <h1>Subir artículo</h1>
+    <section aria-labelledby="photos-heading">
+      <h2 id="photos-heading">Fotos</h2>
+      <input data-vinted-field="photos" type="file" multiple>
+    </section>
+    <section aria-labelledby="information-heading">
+      <h2 id="information-heading">Información sobre el artículo</h2>
+      <label>Título <input data-vinted-field="title" type="text"></label>
+      <label>Descripción (opcional) <textarea data-vinted-field="description"></textarea></label>
+    </section>
+    <section aria-labelledby="details-heading">
+      <h2 id="details-heading">Detalles del artículo</h2>
+      <label>Categoría <select data-vinted-field="category"><option></option></select></label>
+      <label>Marca <input data-vinted-field="brand" type="text"></label>
+      <label>Talla <select data-vinted-field="size"><option></option></select></label>
+      <fieldset>
+        <legend>Medidas (recomendado)</legend>
+        <label>Ancho <input data-vinted-field="widthCm" type="number"> cm</label>
+        <label>Largo <input data-vinted-field="lengthCm" type="number"> cm</label>
+      </fieldset>
+      <label>Estado <select data-vinted-field="condition"><option></option></select></label>
+      <label>Color <select data-vinted-field="color"><option></option></select></label>
+      <label>Material (recomendado) <select data-vinted-field="material"><option></option></select></label>
+    </section>
+    <section aria-labelledby="price-heading">
+      <h2 id="price-heading">Precio</h2>
+      <label>Precio <input data-vinted-field="price" type="number"></label>
+    </section>
+    <section aria-labelledby="shipping-heading">
+      <h2 id="shipping-heading">Envío</h2>
+      <fieldset data-vinted-field="packageSize">
+        <legend>Selecciona el tamaño del paquete</legend>
+        <label><input type="radio" name="package" value="small"> Pequeño</label>
+        <label><input type="radio" name="package" value="medium"> Mediano (recomendado)</label>
+        <label><input type="radio" name="package" value="large"> Grande</label>
+        <label><input type="radio" name="package" value="large-heavy"> Grande y pesado</label>
+      </fieldset>
+      <p>El comprador pagará los gastos de envío.</p>
+    </section>
+  </main>
+</body>
+</html>
