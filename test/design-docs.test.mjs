@@ -61,6 +61,6 @@ test('chosen review workbench covers the observed Vinted product fields', async 
 
 test('private product photos and authentication state stay outside Git', async () => {
   const gitignore = await text('.gitignore');
-  assert.match(gitignore, /^photos\/$/m);
+  assert.match(gitignore, /^\/photos\/$/m);
   assert.match(gitignore, /^\.auth\/$/m);
 });

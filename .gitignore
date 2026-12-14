@@ -1,6 +1,6 @@
 node_modules/
 .auth/
-photos/
+/photos/
 playwright-report/
 test-results/
 .DS_Store
