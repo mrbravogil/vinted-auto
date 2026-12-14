@@ -49,15 +49,18 @@ El comprador pagará los gastos de envío
 
 ## Tasks
 
-- **T1** — S1-S5 — Crear contratos versionados, almacenamiento local, manifiesto Firefox y fixtures sin conexión a Vinted. Route: parent inline. Commit: pending.
-- **T2** — S2, S5-S6 — Implementar edición fotográfica no destructiva y controles de calidad usando `photos/camisetarayas.jpeg` sólo como entrada local de verificación. Route: delegated writer. Commit: pending.
-- **T3** — S2-S5 — Implementar generación local y validación de fichas de producto. Route: delegated writer. Commit: pending.
-- **T4** — S3-S5 — Implementar la mesa de revisión y el mapeo seguro de campos contra un fixture local de «Subir artículo». Route: delegated writer. Commit: pending.
-- **T5** — S2-S5 — Integrar dashboard, persistencia, fotos, ficha y revisión en una extensión Firefox cargable temporalmente. Route: parent inline. Commit: pending.
-- **T6** — S1-S6 — Ejecutar pruebas, build, prueba funcional local con la camiseta a rayas y documentar la frontera que requiere interactuar con Vinted. Route: parent inline. Commit: pending.
+- **T1** — S1-S5 — Crear contratos versionados, almacenamiento local, manifiesto Firefox y fixtures sin conexión a Vinted. Route: parent inline. Commit: `07465d1`.
+- **T2** — S2, S5-S6 — Implementar edición fotográfica no destructiva y controles de calidad usando `photos/camisetarayas.jpeg` sólo como entrada local de verificación. Route: parent inline after writer bootstrap was unavailable. Commit: `30334bd`.
+- **T3** — S2-S5 — Implementar generación local y validación de fichas de producto. Route: parent inline after writer bootstrap was unavailable. Commit: `343b56e`.
+- **T4** — S3-S5 — Implementar la mesa de revisión y el mapeo seguro de campos contra un fixture local de «Subir artículo». Route: parent inline after writer bootstrap was unavailable. Commit: `c00f746`.
+- **T5** — S2-S5 — Integrar dashboard, persistencia, fotos, ficha, revisión y borradores de respuesta en una extensión Firefox cargable temporalmente. Route: parent inline. Commits: `82aba0b`, `404658f`.
+- **T6** — S1-S6 — Ejecutar pruebas, lint de Firefox, prueba funcional local con la camiseta a rayas y documentar la frontera que requiere interactuar con Vinted. Route: parent inline. Commit: `ec09067`.
 
 ## Log
 
 - **L1** — «sigue los siguientes pasos del plan, no me avises hasta que no tengas interactuar con Vinted»
 - **L2** — «en el proyecto tienes una carpeta llamada photos y dentro tienes una imagen de una camiseta a rayas»
 - **L3** — La implementación se detendrá antes de inspeccionar, cargar o modificar una página real de Vinted.
+- **L4** — Los writers no pudieron preparar el repositorio Git anidado desde la raíz segura de la sesión; T2-T4 se implementaron inline respetando las mismas superficies disjuntas.
+- **L5** — Verificación observada: 32 pruebas aprobadas; `web-ext lint` con 0 errores, 0 avisos y 0 warnings; recorrido funcional con `photos/camisetarayas.jpeg` que preservó el original, generó una variante y produjo 11 campos seguros, 2 manuales y 0 pendientes.
+- **L6** — Frontera alcanzada: el manifiesto no tiene `host_permissions` ni `content_scripts`. El siguiente paso requiere cargar la extensión temporal en Firefox e inspeccionar el DOM real de Vinted con la sesión del usuario.
