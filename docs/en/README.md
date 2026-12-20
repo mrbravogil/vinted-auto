@@ -1,6 +1,6 @@
 # vinted-auto
 
-**Languages:** [Español](../../README.md) · English
+**Languages:** [Español](../../README.es.md) · English
 
 Local system for preparing, reviewing, and—when official access is available—synchronizing Vinted item listings. The project began as a conservative Firefox extension and is evolving toward an API-first architecture with multimodal vision, human review, and controlled automation.
 

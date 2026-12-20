@@ -1,241 +1,241 @@
 # vinted-auto
 
-**Idiomas:** Español · [English](docs/en/README.en.md)
+**Languages:** [Español](../../README.es.md) · English
 
-Sistema local para preparar, revisar y, cuando exista acceso oficial, sincronizar fichas de artículos de Vinted. El proyecto comenzó como una extensión Firefox conservadora y está evolucionando hacia una arquitectura API-first con visión multimodal, revisión humana y automatización controlada.
+Local system for preparing, reviewing, and—when official access is available—synchronizing Vinted item listings. The project began as a conservative Firefox extension and is evolving toward an API-first architecture with multimodal vision, human review, and controlled automation.
 
-La regla principal no ha cambiado: **ningún dato incierto se convierte en un hecho y ninguna publicación se realiza sin control humano**.
+The main rule has not changed: **uncertain data never becomes a fact, and nothing is published without human control**.
 
-## Estado del proyecto
+## Project status
 
-| Área | Estado | Alcance actual |
+| Area | Status | Current scope |
 |---|---|---|
-| MVP local y borradores | Implementado | Borradores IndexedDB, fotografías, generación determinista y revisión. |
-| Extensión Firefox | Implementada parcialmente | Detecta páginas de Vinted y dispone de completado conservador para campos reconocidos. |
-| Importación XLSX y cola local | Implementado | Validación, generación/fallback, dry-run, cancelación, estados y recibos. |
-| Skill `vinted-batch-preparer` | Implementada | Prepara lotes validados sin publicar. |
-| Preparación real de lotes en Vinted | Pendiente | La cola local todavía no está conectada de extremo a extremo con Vinted. |
-| Guardado remoto de borradores | No acreditado | El estado fiable continúa siendo `prepared-for-review`. |
-| Backend y API oficial | Planificado | Depende de acceso allowlisted a Vinted Pro Integrations. |
-| Skill de copy desde fotos | Planificada | `vinted-photo-copy` todavía no está implementada. |
-| Publicación automática | Fuera de alcance | Publicar sigue siendo una acción humana y separada. |
+| Local MVP and drafts | Implemented | IndexedDB drafts, photos, deterministic generation, and review. |
+| Firefox extension | Partially implemented | Detects Vinted pages and provides conservative completion for recognized fields. |
+| XLSX import and local queue | Implemented | Validation, generation/fallback, dry-run, cancellation, states, and receipts. |
+| `vinted-batch-preparer` skill | Implemented | Prepares validated batches without publishing. |
+| Real batch preparation in Vinted | Pending | The local queue is not yet connected end-to-end to Vinted. |
+| Remote draft persistence | Not evidenced | The reliable state remains `prepared-for-review`. |
+| Backend and official API | Planned | Depends on allowlisted access to Vinted Pro Integrations. |
+| Photo-copy skill | Planned | `vinted-photo-copy` has not been implemented yet. |
+| Automatic publishing | Out of scope | Publishing remains a separate human action. |
 
-## Trabajo implementado
+## Implemented work
 
-### Borradores y fichas locales
+### Local drafts and listings
 
-- Crear, actualizar, listar y archivar borradores en IndexedDB.
-- Mantener versiones locales sin presentar un borrador como publicado.
-- Generar título y descripción mediante reglas deterministas.
-- Conservar por separado datos confirmados, sugeridos, editados y pendientes.
-- Validar los campos necesarios antes de considerar una ficha preparada.
-- Crear borradores editables de respuestas sin enviarlos.
+- Create, update, list, and archive drafts in IndexedDB.
+- Keep local versions without presenting a draft as published.
+- Generate titles and descriptions through deterministic rules.
+- Keep confirmed, suggested, edited, and pending data separate.
+- Validate required fields before considering a listing prepared.
+- Create editable reply drafts without sending them.
 
-### Fotografías
+### Photos
 
-- Añadir fotografías sin modificar los originales.
-- Rotar, recortar y ajustar exposición y contraste.
-- Crear y aprobar variantes procesadas.
-- Detectar resolución baja, oscuridad, nitidez aproximada y duplicados por huella.
-- Mantener las fotografías de trabajo fuera de Git.
+- Add photos without modifying the originals.
+- Rotate, crop, and adjust exposure and contrast.
+- Create and approve processed variants.
+- Detect low resolution, darkness, approximate sharpness, and fingerprint duplicates.
+- Keep working photos outside Git.
 
-### Procesamiento por lotes desde Excel
+### Batch processing from Excel
 
-El flujo de `NN-VINTED-001` ya dispone localmente de:
+The `NN-VINTED-001` flow already provides locally:
 
-- Importación y exportación XLSX.
-- Identidad estable mediante `row_id`.
-- Validación de rutas dentro de una raíz autorizada.
-- Overrides editables que sobreviven al round-trip de Excel.
-- Generación estructurada mediante adaptador LLM o fallback determinista.
-- Cola secuencial con dry-run, cancelación, estados, errores y recibos.
-- Skill Pi [`vinted-batch-preparer`](skills/vinted-batch-preparer/SKILL.md).
+- XLSX import and export.
+- Stable identity through `row_id`.
+- Path validation within an authorized root.
+- Editable overrides that survive the Excel round trip.
+- Structured generation through an LLM adapter or deterministic fallback.
+- A sequential queue with dry-run, cancellation, states, errors, and receipts.
+- The [`vinted-batch-preparer`](skills/vinted-batch-preparer/SKILL.md) Pi skill.
 
-El flujo puede crear borradores locales y preparar resultados para revisión. Todavía no acredita que un lote quede guardado como borradores reales dentro de Vinted.
+The flow can create local drafts and prepare results for review. It does not yet evidence that a batch has been saved as real drafts inside Vinted.
 
-### Integración actual con Firefox y Vinted
+### Current Firefox and Vinted integration
 
-El manifiesto solicita acceso limitado a:
+The manifest requests limited access to:
 
 ```text
 https://www.vinted.es/*
 ```
 
-La extensión instala content scripts que:
+The extension installs content scripts that:
 
-- Detectan de forma conservadora la página y los campos observados.
-- Mantienen fotos y categoría como pasos manuales.
-- Permiten trabajar con un conjunto limitado de campos seguros.
-- Se detienen ante un formulario ambiguo o incompatible.
+- Conservatively detect the page and observed fields.
+- Keep photos and category as manual steps.
+- Allow working with a limited set of safe fields.
+- Stop on an ambiguous or incompatible form.
 
-La integración actual **no**:
+The current integration does **not**:
 
-- Automatiza login o CAPTCHA.
-- Lee o exporta cookies, contraseñas o tokens.
-- Publica artículos.
-- Envía mensajes.
-- Acepta ofertas.
-- Demuestra todavía que Vinted haya persistido un borrador remoto.
+- Automate login or CAPTCHA.
+- Read or export cookies, passwords, or tokens.
+- Publish items.
+- Send messages.
+- Accept offers.
+- Yet demonstrate that Vinted persisted a remote draft.
 
-## Cambio de dirección
+## Change of direction
 
-La primera dirección del proyecto estaba centrada en una extensión Firefox que preparaba el formulario de Vinted desde datos locales. Esa base sigue siendo útil, pero ya no es la arquitectura objetivo para una automatización completa.
+The project's first direction centered on a Firefox extension that prepared the Vinted form from local data. That base remains useful, but it is no longer the target architecture for complete automation.
 
-La dirección actual es:
+The current direction is:
 
-1. **Backend como autoridad:** artículos, revisiones, fotografías, estados, errores e idempotencia viven fuera de una conversación o skill.
-2. **API oficial como único canal de subida automática:** no se sustituirá con scraping, bots de navegador ni endpoints privados.
-3. **Visión multimodal estructurada:** las fotografías producen observaciones con confianza, evidencia y abstención.
-4. **Ontologías oficiales:** categorías, tallas, colores, condición y paquete se resuelven contra IDs válidos de Vinted.
-5. **Revisión humana antes del envío:** marca, talla, condición, defectos, material, precio y conflictos requieren confirmación.
-6. **Draft-first:** la primera integración oficial creará borradores, no publicaciones automáticas.
-7. **Webhooks y reconciliación:** ventas y cambios externos actualizarán el inventario sin duplicar efectos.
-8. **Skills como capa operativa:** las skills invocan contratos estables; no duplican el motor de negocio.
-9. **MCP opcional:** podrá exponer operaciones seguras a agentes cuando el backend y sus comandos sean estables.
+1. **Backend as authority:** items, revisions, photos, states, errors, and idempotency live outside a conversation or skill.
+2. **Official API as the only automatic upload channel:** it will not be replaced with scraping, browser bots, or private endpoints.
+3. **Structured multimodal vision:** photos produce observations with confidence, evidence, and abstention.
+4. **Official ontologies:** categories, sizes, colors, condition, and parcel size resolve against valid Vinted IDs.
+5. **Human review before submission:** brand, size, condition, defects, material, price, and conflicts require confirmation.
+6. **Draft-first:** the first official integration will create drafts, not automatic publications.
+7. **Webhooks and reconciliation:** sales and external changes will update inventory without duplicating effects.
+8. **Skills as an operational layer:** skills invoke stable contracts; they do not duplicate the business engine.
+9. **Optional MCP:** it may expose safe operations to agents once the backend and its commands are stable.
 
 ```text
-Fotos y datos mínimos
-  → análisis visual estructurado
-  → propuesta de título y descripción
-  → mapeo de ontologías
-  → validación
-  → revisión humana
-  → borrador por API oficial
-  → webhooks y reconciliación
+Photos and minimum data
+  → structured visual analysis
+  → title and description proposal
+  → ontology mapping
+  → validation
+  → human review
+  → draft through the official API
+  → webhooks and reconciliation
 ```
 
-### Condición externa: Vinted Pro Integrations
+### External condition: Vinted Pro Integrations
 
-La API oficial está disponible únicamente para negocios Vinted Pro incluidos en una allowlist. Hasta obtener y verificar ese acceso:
+The official API is available only to allowlisted Vinted Pro businesses. Until that access is obtained and verified:
 
-- El sistema continuará funcionando en modo local/preparación.
-- No prometerá subida automática.
-- No implementará un bot de navegador como sustituto.
-- La integración API-first permanecerá en estado planificado.
+- The system will continue to work in local/preparation mode.
+- It will not promise automatic uploading.
+- It will not implement a browser bot as a substitute.
+- The API-first integration will remain planned.
 
-## Iniciativas
+## Initiatives
 
-| ID | Iniciativa | Estado real |
+| ID | Initiative | Actual status |
 |---|---|---|
-| [`NN-VINTED-001`](docs/implementations/vinted-batch-excel/plan.md) | Preparación por lotes desde Excel | Componentes locales implementados; conexión real con Vinted pendiente. |
-| [`NN-VINTED-002`](docs/implementations/vinted-auto/plan.md) | Backend y Vinted Pro API | Planificado y condicionado por allowlist. |
-| [`NN-VINTED-003`](docs/implementations/vinted-photo-copy-skill/plan.md) | Skill de título y descripción desde fotos | Planificada; todavía no implementada. |
+| [`NN-VINTED-001`](implementations/vinted-batch-excel/plan.md) | Batch preparation from Excel | Local components implemented; real Vinted connection pending. |
+| [`NN-VINTED-002`](implementations/vinted-auto/plan.md) | Backend and Vinted Pro API | Planned and conditioned on an allowlist. |
+| [`NN-VINTED-003`](implementations/vinted-photo-copy-skill/plan.md) | Title and description skill from photos | Planned; not yet implemented. |
 
-El índice completo está en [`docs/implementations/INDEX.md`](docs/implementations/INDEX.md).
+The complete index is at [`docs/implementations/INDEX.md`](implementations/INDEX.md).
 
-## Estructura del repositorio
+## Repository structure
 
 ```text
 extension/
-  content/              detección y completado conservador
-  features/batch/       contratos XLSX, cola y runner
-  features/listing/     generación determinista de fichas
-  features/llm/         adaptador estructurado y fallback
-  features/photos/      procesamiento y calidad de imágenes
-  lib/                  contrato y persistencia de borradores
-  workbench/            mesa local de revisión
-  messages/             borradores locales de respuestas
+  content/              conservative detection and completion
+  features/batch/       XLSX contracts, queue, and runner
+  features/listing/     deterministic listing generation
+  features/llm/         structured adapter and fallback
+  features/photos/      image processing and quality
+  lib/                  draft contract and persistence
+  workbench/            local review workbench
+  messages/             local reply drafts
 
 skills/
   vinted-batch-preparer/
 
 docs/
-  implementations/      planes y user stories
-  en/                   espejo completo en inglés
+  implementations/      plans and user stories
+  en/                   complete English mirror
 
-odd/tasks/              continuidad y evidencia ODD
+odd/tasks/              ODD continuity and evidence
 ```
 
-## Preparar el entorno
+## Prepare the environment
 
 ```bash
 npm install
 npm test
 ```
 
-## Cargar temporalmente en Firefox
+## Load temporarily in Firefox
 
-1. Abrí `about:debugging`.
-2. Entrá en **Este Firefox**.
-3. Elegí **Cargar complemento temporal**.
-4. Seleccioná `extension/manifest.json`.
-5. Abrí el icono de Vinted Auto y elegí la mesa de revisión o los borradores de respuesta.
+1. Open `about:debugging`.
+2. Enter **This Firefox**.
+3. Choose **Load Temporary Add-on**.
+4. Select `extension/manifest.json`.
+5. Open the Vinted Auto icon and choose the review workbench or reply drafts.
 
-La extensión utiliza el almacenamiento local del perfil de Firefox donde se carga temporalmente.
+The extension uses the local storage of the Firefox profile where it is temporarily loaded.
 
-## Usar la mesa de revisión
+## Use the review workbench
 
-Desde la mesa local se puede:
+From the local workbench you can:
 
-- Crear o abrir un borrador.
-- Añadir y procesar fotografías.
-- Generar sugerencias deterministas.
-- Revisar campos seguros y pendientes.
-- Importar un archivo XLSX para crear borradores locales por fila.
-- Editar la ficha antes de cualquier preparación externa.
+- Create or open a draft.
+- Add and process photos.
+- Generate deterministic suggestions.
+- Review safe and pending fields.
+- Import an XLSX file to create local drafts per row.
+- Edit the listing before any external preparation.
 
-La importación XLSX no publica ni acredita que los artículos se hayan guardado en Vinted.
+XLSX import does not publish or evidence that items have been saved in Vinted.
 
-## Verificar una fotografía local
+## Verify a local photo
 
-Las fotografías de trabajo están ignoradas por Git. Para ejecutar el recorrido completo con un archivo local:
+Working photos are ignored by Git. To run the complete flow with a local file:
 
 ```bash
 npm run verify:photo -- photos/camisetarayas.jpeg
 ```
 
-La verificación carga la imagen en una instancia local de la mesa de revisión, genera una variante, prepara la ficha y confirma el resumen de campos. No abre Vinted ni modifica el archivo original.
+The verification loads the image into a local review-workbench instance, generates a variant, prepares the listing, and confirms the field summary. It does not open Vinted or modify the original file.
 
-## Validar el paquete Firefox
+## Validate the Firefox package
 
 ```bash
 npx --yes web-ext lint --source-dir extension --warnings-as-errors
 ```
 
-## Ejecutar las pruebas
+## Run the tests
 
 ```bash
 npm test
 ```
 
-La suite actual cubre borradores, fotografías, fichas, mensajes, detector de Vinted, completado seguro, contratos XLSX, cola, runner y skill batch.
+The current suite covers drafts, photos, listings, messages, the Vinted detector, safe completion, XLSX contracts, queue, runner, and batch skill.
 
-## Seguridad y privacidad
+## Security and privacy
 
-- No se automatiza el login.
-- No se leen ni exportan cookies, contraseñas o tokens.
-- El acceso a Vinted está limitado a `https://www.vinted.es/*`.
-- No se pulsan `Publicar`, `Enviar` ni `Aceptar oferta`.
-- Las fotos originales permanecen intactas.
-- Las sugerencias no convierten datos faltantes en hechos.
-- Los campos ambiguos quedan pendientes o requieren revisión humana.
-- Las rutas e imágenes locales se consideran datos sensibles.
-- Una ruta local nunca debe enviarse al proveedor multimodal.
-- Cualquier proveedor de IA debe aprobarse por retención, región, entrenamiento y coste.
-- El manifiesto declara que la extensión no recopila datos.
+- Login is not automated.
+- Cookies, passwords, and tokens are not read or exported.
+- Vinted access is limited to `https://www.vinted.es/*`.
+- `Publish`, `Send`, and `Accept offer` are never clicked.
+- Original photos remain intact.
+- Suggestions do not turn missing data into facts.
+- Ambiguous fields remain pending or require human review.
+- Local paths and images are treated as sensitive data.
+- A local path must never be sent to the multimodal provider.
+- Any AI provider must be approved for retention, region, training, and cost.
+- The manifest declares that the extension collects no data.
 
-## Limitaciones conocidas
+## Known limitations
 
-- La preparación por lotes todavía no está conectada al formulario real de Vinted de extremo a extremo.
-- No existe evidencia reproducible de persistencia remota de borradores.
-- El adaptador LLM existe, pero no hay un proveedor multimodal productivo seleccionado.
-- La skill `vinted-photo-copy` sólo está planificada.
-- El backend, las ontologías, los webhooks y el inventario API-first no están implementados.
-- El acceso a Vinted Pro Integrations no está acreditado.
-- La publicación automática permanece fuera de alcance.
+- Batch preparation is not yet connected end-to-end to the real Vinted form.
+- There is no reproducible evidence of remote draft persistence.
+- The LLM adapter exists, but no production multimodal provider has been selected.
+- The `vinted-photo-copy` skill is only planned.
+- The backend, ontologies, webhooks, and API-first inventory are not implemented.
+- Access to Vinted Pro Integrations has not been evidenced.
+- Automatic publishing remains out of scope.
 
-## Próximos pasos
+## Next steps
 
-1. Confirmar o solicitar acceso allowlisted a Vinted Pro Integrations.
-2. Validar manualmente la integración conservadora actual sobre Vinted real, sin publicar.
-3. Conectar una fila aprobada de la cola local con la extensión y registrar evidencia.
-4. Verificar si Vinted conserva un borrador después de recargar o abandonar el formulario.
-5. Implementar `vinted-photo-copy` reutilizando el pipeline de fotos y el adaptador estructurado.
-6. Iniciar el backend API-first sólo después de superar los gates de acceso, privacidad y sandbox.
+1. Confirm or request allowlisted access to Vinted Pro Integrations.
+2. Manually validate the current conservative integration on real Vinted without publishing.
+3. Connect one approved row from the local queue to the extension and record evidence.
+4. Verify whether Vinted preserves a draft after reloading or leaving the form.
+5. Implement `vinted-photo-copy` by reusing the photo pipeline and structured adapter.
+6. Start the API-first backend only after passing the access, privacy, and sandbox gates.
 
-## Documentación
+## Documentation
 
-- [Alcance original del producto](plan.md)
-- [Fases de desarrollo](docs/development-phases.md)
-- [Índice de iniciativas](docs/implementations/INDEX.md)
-- [Documentación en inglés](docs/en/README.md)
+- [Original product scope](plan.md)
+- [Development phases](development-phases.md)
+- [Initiative index](implementations/INDEX.md)
+- [Spanish documentation](../../README.md)
