@@ -3,7 +3,7 @@ name: vinted-batch-preparer
 description: "Trigger: preparar lote Vinted, procesar Excel de Vinted, crear borradores Vinted, subir borradores desde Excel. Ejecuta un lote validado en dry-run o preparación secuencial sin publicar."
 license: Apache-2.0
 metadata:
-  author: vinted-auto
+  author: "Maria Bravo"
   version: "1.0"
 ---
 
