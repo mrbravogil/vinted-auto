@@ -5,6 +5,5 @@ playwright-report/
 test-results/
 .DS_Store
 odd/
-!docs/en/odd/
-!docs/en/odd/**
+docs/en/odd/
 .atl/
