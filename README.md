@@ -1,6 +1,6 @@
 # vinted-auto
 
-**Idiomas:** Español · [English](docs/en/README.md)
+**Idiomas:** Español · [English](docs/en/README.en.md)
 
 Sistema local para preparar, revisar y, cuando exista acceso oficial, sincronizar fichas de artículos de Vinted. El proyecto comenzó como una extensión Firefox conservadora y está evolucionando hacia una arquitectura API-first con visión multimodal, revisión humana y automatización controlada.
 
